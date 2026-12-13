@@ -2,8 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Impressum – Cross-Media UG",
-    description: "Impressum und rechtliche Angaben der Cross-Media UG (haftungsbeschränkt)",
+    title: "Impressum & Datenschutz – Cross-Media UG",
+    description: "Impressum, rechtliche Angaben und Datenschutzhinweise der Cross-Media UG (haftungsbeschränkt)",
 };
 
 // ============================================================================
@@ -102,6 +102,47 @@ export default function CrossMediaImpressumPage() {
                         <p>
                             Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor
                             einer Verbraucherschlichtungsstelle teilzunehmen.
+                        </p>
+                    </section>
+
+                    <hr className="border-zinc-700/50" />
+
+                    <section id="datenschutz" className="space-y-3">
+                        <h2 className="font-semibold text-white mb-1">Datenschutzhinweis</h2>
+                        <p>
+                            <strong className="text-white">1. Verantwortlicher:</strong> Verantwortlich für die
+                            Datenverarbeitung auf dieser Website ist die oben genannte {FIRMENDATEN.firmenname}.
+                        </p>
+                        <p>
+                            <strong className="text-white">2. Hosting und Server-Logfiles:</strong> Beim Aufruf dieser
+                            Website verarbeitet der Webserver technisch notwendige Zugriffsdaten (z. B. IP-Adresse,
+                            Datum und Uhrzeit, aufgerufene Seite, Browsertyp) in Server-Logfiles. Das ist nötig, um die
+                            Website sicher und stabil auszuliefern (Art. 6 Abs. 1 lit. f DSGVO).
+                        </p>
+                        <p>
+                            <strong className="text-white">3. Keine Cookies, kein Tracking:</strong> Diese Website setzt
+                            keine Cookies, nutzt keine Analyse- oder Werbedienste und bindet keine Inhalte von Drittanbietern
+                            ein. Schriftarten werden von unserem eigenen Server geladen.
+                        </p>
+                        <p>
+                            <strong className="text-white">4. Kontakt per E-Mail:</strong> Wenn du uns schreibst,
+                            verwenden wir deine Angaben nur, um deine Anfrage zu bearbeiten (Art. 6 Abs. 1 lit. b bzw.
+                            lit. f DSGVO).
+                        </p>
+                        <p>
+                            <strong className="text-white">5. Deine Rechte:</strong> Du hast das Recht auf Auskunft,
+                            Berichtigung, Löschung und Einschränkung der Verarbeitung deiner Daten, auf Widerspruch und auf
+                            Datenübertragbarkeit. Wende dich dazu an die oben angegebene E-Mail-Adresse. Außerdem kannst du
+                            dich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. beim Bayerischen Landesamt für
+                            Datenschutzaufsicht.
+                        </p>
+                        <p>
+                            <strong className="text-white">6. Unsere Apps:</strong> Die Datenschutzhinweise zur App
+                            „Dreimann“ findest du auf{" "}
+                            <a href="https://dreimann-app.de/impressum/" className="text-cyan-400 hover:text-cyan-300 hover:underline">
+                                dreimann-app.de/impressum
+                            </a>
+                            .
                         </p>
                     </section>
                 </div>
