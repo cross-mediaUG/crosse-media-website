@@ -1,80 +1,134 @@
 import Link from "next/link"
+import Schnittplatz from "@/components/Schnittplatz"
+import Timecode from "@/components/Timecode"
+import "./schnittplatz.css"
+
+// Startseite „Schnittplatz“ (Skill website-modernisieren, Modus Echt, 13.12.2026).
+// Nur belegte Angaben. Was noch nicht bestätigt ist, trägt sichtbar [?] (Klasse .offen).
+
+const MARKE = (
+  <svg className="marke__x" viewBox="0 0 64 64" aria-hidden="true">
+    <line x1="49" y1="15" x2="15" y2="49" stroke="#3080ff" strokeWidth="12" strokeLinecap="round" />
+    <line x1="15" y1="15" x2="49" y2="49" stroke="#141417" strokeWidth="19" strokeLinecap="round" />
+    <line x1="15" y1="15" x2="49" y2="49" stroke="#00d2ef" strokeWidth="12" strokeLinecap="round" />
+    <circle cx="19" cy="19" r="2.2" fill="#141417" opacity=".6" />
+    <circle cx="45" cy="45" r="2.2" fill="#141417" opacity=".6" />
+  </svg>
+)
+
+function Offen() {
+  return <span className="offen" title="Noch nicht bestätigt">[?]</span>
+}
 
 export default function Page() {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-between bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900 relative overflow-hidden p-6">
-      {/* Futuristic grid background */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:50px_50px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,black,transparent)]" />
+    <>
+      <a className="skip" href="#inhalt">Zum Inhalt springen</a>
 
-      {/* Glowing orbs for futuristic effect */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500/20 rounded-full blur-[120px] animate-pulse" />
-      <div
-        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-[120px] animate-pulse"
-        style={{ animationDelay: "1s" }}
-      />
-
-      {/* Spacer für vertikale Zentrierung (Footer unten) */}
-      <div />
-
-      <div className="relative z-10 text-center px-6 max-w-4xl my-auto">
-        {/* Logo/Brand */}
-        <div className="mb-12 inline-block">
-          <div className="relative">
-            <h1 className="text-7xl md:text-8xl font-bold text-white tracking-tight">
-              CROSS
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
-                MEDIA
-              </span>
-            </h1>
-            <div className="absolute -bottom-2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500 to-transparent" />
-          </div>
+      <header className="kopf">
+        <div className="wrap kopf__zeile">
+          <a className="marke" href="#top" aria-label="Cross-Media, zum Seitenanfang">
+            {MARKE}
+            <span className="marke__wort">Cross<b>Media</b></span>
+          </a>
+          <nav className="kopf__nav" aria-label="Hauptmenü">
+            <a href="#leistungen">Leistungen</a>
+            <a href="#ablauf">Ablauf</a>
+            <a href="#team">Team</a>
+          </nav>
+          <a className="knopf knopf--klein" href="#kontakt">Projekt anfragen</a>
         </div>
+      </header>
 
-        {/* Status message */}
-        <div className="space-y-6">
-          <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-zinc-800/50 border border-zinc-700/50 backdrop-blur-sm">
-            <div className="relative flex items-center justify-center">
-              <div className="w-2 h-2 bg-cyan-500 rounded-full animate-pulse" />
-              <div className="absolute w-2 h-2 bg-cyan-500 rounded-full animate-ping" />
+      <main id="inhalt">
+        <section className="held" id="top">
+          <div className="wrap held__raster">
+            <div className="held__text eintritt">
+              <p className="spur-label"><span className="punkt punkt--rec" aria-hidden="true" />Medienagentur · Fellheim, Unterallgäu</p>
+              <h1>Video, Websites und Apps aus dem Unterallgäu</h1>
+              <p className="held__unter">
+                Wir schneiden Videos für Kampagnen, bauen Websites und Apps und entwickeln Medienkonzepte. Alles aus einer Hand, mit einem Ansprechpartner.
+              </p>
+              <div className="held__knoepfe">
+                <a className="knopf" href="#kontakt">Projekt anfragen</a>
+                <a className="knopf knopf--leise" href="#leistungen">Leistungen ansehen</a>
+              </div>
             </div>
-            <span className="text-sm font-medium text-zinc-300 uppercase tracking-wider">Work in Progress</span>
+            <div className="monitor monitor--pgm eintritt eintritt--2" aria-hidden="true">
+              <div className="monitor__leiste"><span>PGM</span><Timecode /><span>25p</span></div>
+              <div className="monitor__bild">
+                <span className="ecke ecke--lo" /><span className="ecke ecke--ro" /><span className="ecke ecke--lu" /><span className="ecke ecke--ru" />
+                <p className="wortmarke"><span>Cross</span><span>Media</span></p>
+                <p className="monitor__claim">{"// Building the future of and across media"}</p>
+              </div>
+              <div className="mini-timeline">
+                <span style={{ ["--a" as string]: "4%", ["--b" as string]: "44%", ["--f" as string]: "var(--v1)" }} />
+                <span style={{ ["--a" as string]: "30%", ["--b" as string]: "78%", ["--f" as string]: "var(--v2)" }} />
+                <span style={{ ["--a" as string]: "52%", ["--b" as string]: "96%", ["--f" as string]: "var(--v3)" }} />
+                <span style={{ ["--a" as string]: "0%", ["--b" as string]: "100%", ["--f" as string]: "var(--a1)" }} />
+                <i className="mini-timeline__kopf" />
+              </div>
+            </div>
           </div>
+        </section>
 
-          <p className="text-xl md:text-2xl text-zinc-400 leading-relaxed max-w-2xl mx-auto">
-            Wir arbeiten gerade an etwas Großartigem. Unsere neue Website wird bald verfügbar sein.
-          </p>
-
-          <div className="pt-4">
-            <p className="text-sm text-zinc-500 font-mono">{"// Building the future of and across media"}</p>
+        <section className="abschnitt" id="leistungen">
+          <div className="wrap">
+            <p className="marker"><span className="tc">00:00:12:00</span> Leistungen</p>
+            <h2>Vier Spuren, ein Projekt.</h2>
+            <p className="einleitung">Tippe auf eine Spur. Der Monitor zeigt, was am Ende dabei rauskommt.</p>
+            <Schnittplatz />
           </div>
-        </div>
+        </section>
 
-        {/* Decorative elements */}
-        <div className="mt-16 flex justify-center gap-2">
-          <div className="w-12 h-1 bg-gradient-to-r from-transparent via-cyan-500 to-transparent animate-pulse" />
-          <div
-            className="w-12 h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent animate-pulse"
-            style={{ animationDelay: "0.5s" }}
-          />
-          <div
-            className="w-12 h-1 bg-gradient-to-r from-transparent via-cyan-500 to-transparent animate-pulse"
-            style={{ animationDelay: "1s" }}
-          />
-        </div>
-      </div>
+        <section className="abschnitt" id="ablauf">
+          <div className="wrap">
+            <p className="marker"><span className="tc">00:00:24:00</span> Ablauf</p>
+            <h2>So läuft ein Projekt mit uns</h2>
+            <p className="einleitung">Drei Marken auf der Timeline. <Offen /></p>
+            <ol className="ablauf">
+              <li><span className="ablauf__marke">In</span><span className="tc">01</span><h3>Gespräch</h3><p>Du erzählst, was du vorhast, und wir klären, was wir dafür brauchen. <Offen /></p></li>
+              <li><span className="ablauf__marke">Schnitt</span><span className="tc">02</span><h3>Entwurf und Rohschnitt</h3><p>Du siehst eine Vorschau, als Link oder Testversion, und sagst, was noch anders soll. <Offen /></p></li>
+              <li><span className="ablauf__marke">Out</span><span className="tc">03</span><h3>Ausspielen</h3><p>Wir liefern die fertigen Formate und stellen sie online. <Offen /></p></li>
+            </ol>
+          </div>
+        </section>
 
-      {/* Rechtlicher Footer: Impressum & Datenschutz von jeder Seite erreichbar */}
-      <footer className="relative z-10 w-full text-center text-xs text-zinc-500 py-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6">
-        <span>© {new Date().getFullYear()} Cross-Media UG (haftungsbeschränkt)</span>
-        <div className="flex gap-4">
-          <Link
-            href="/impressum"
-            className="text-zinc-400 hover:text-cyan-400 transition-colors underline underline-offset-4"
-          >
-            Impressum &amp; Datenschutz
-          </Link>
+        <section className="abschnitt" id="team">
+          <div className="wrap team">
+            <div>
+              <p className="marker"><span className="tc">00:00:31:00</span> Team</p>
+              <h2>Thore und Bjarne Zimmer aus Fellheim</h2>
+              <p className="einleitung">
+                Hinter Cross-Media stehen Thore Zimmer und Bjarne Zimmer. Bei uns sprichst du direkt mit den Leuten, die dein Projekt umsetzen.
+              </p>
+            </div>
+            <dl className="fakten">
+              <div><dt>Sitz</dt><dd>Fellheim, Landkreis Unterallgäu</dd></div>
+              <div><dt>Geschäftsführung</dt><dd>Thore Zimmer</dd></div>
+              <div><dt>Diese Website</dt><dd>keine Cookies, kein Tracking, nichts von Drittanbietern</dd></div>
+            </dl>
+          </div>
+        </section>
+      </main>
+
+      <footer className="schluss" id="kontakt">
+        <div className="wrap">
+          <p className="marker"><span className="tc">00:00:36:00</span> Kontakt</p>
+          <h2 className="schluss__titel">Dein Projekt auf unsere Timeline</h2>
+          <p className="einleitung">Ruf an oder schreib uns, was du vorhast. Ein Satz reicht für den Anfang.</p>
+          <div className="held__knoepfe">
+            <a className="knopf" href="tel:+4915122797305">Anrufen: +49 1512 2797305</a>
+            <Link className="knopf knopf--leise" href="/impressum#kontakt">E-Mail-Adresse ansehen</Link>
+          </div>
+          <div className="fuss">
+            <p>© {new Date().getFullYear()} Cross-Media UG (haftungsbeschränkt) · Schloßblick 14, 87748 Fellheim</p>
+            <p>
+              <Link href="/impressum">Impressum</Link> · <Link href="/impressum#datenschutz">Datenschutz</Link>
+            </p>
+          </div>
         </div>
       </footer>
-    </main>
+    </>
   )
 }

@@ -63,7 +63,7 @@ export default function CrossMediaImpressumPage() {
                         <p>Geschäftsführer: {FIRMENDATEN.geschaeftsfuehrer}</p>
                     </section>
 
-                    <section>
+                    <section id="kontakt">
                         <h2 className="font-semibold text-white mb-1">Kontakt</h2>
                         <p>
                             Telefon: {FIRMENDATEN.telefon}
