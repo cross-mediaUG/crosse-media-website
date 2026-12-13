@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Visions – VR- und AR-Anwendungen aus der Steiermark</title>
+<meta name="description" content="Virtual Visions aus Preding entwickelt VR- und AR-Anwendungen für Training, Simulation und Messen, mit Unity und Unreal Engine. Dazu die AR-Trainingsplattform Immersive Insight.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#101114">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/anybody-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/basis.css">
+<link rel="stylesheet" href="assets/css/seite.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<!-- Konzept „Stereo“ (website-design, 14.12.2026): Eine VR-Brille zeigt jedem Auge ein eigenes Bild.
+     Grundriss: Bilder sitzen in Linsen-Fassungen, die Seite wechselt zwischen „zwei Augen“ und „in der Brille“.
+     Mechanik: Regler „Brille aufsetzen“ führt die beiden Bilder zusammen. Schriften: Anybody (breit), Atkinson Hyperlegible. -->
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+
+<header class="kopf">
+  <a class="marke" href="#oben" aria-label="Virtual Visions, nach oben">
+    <svg class="marke__bild" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 23Q4 13 14 13H25Q30 13 30 18V31Q30 35 27.5 38.5L24 44.5Q22 48 17 48H11Q4 48 4 40Z" fill="#f2f1ec" stroke="#101114" stroke-width="3" stroke-linejoin="round"/><path d="M60 23Q60 13 50 13H39Q34 13 34 18V31Q34 35 36.5 38.5L40 44.5Q42 48 47 48H53Q60 48 60 40Z" fill="#3d6bff"/></svg>
+    <span class="marke__wort">Virtual Visions</span>
+  </a>
+  <nav class="kopf__nav" aria-label="Abschnitte">
+    <a href="#projekte">Projekte</a>
+    <a href="#insight">Immersive Insight</a>
+    <a href="#leistungen">Leistungen</a>
+    <a href="#team">Team</a>
+  </nav>
+  <a class="knopf kopf__knopf" href="demo.html">Projekt besprechen</a>
+</header>
+
+<main id="inhalt">
+
+<section class="held" id="oben">
+  <div class="held__text">
+    <h1>VR- und AR-Anwendungen für Training, Simulation und Messe</h1>
+    <p class="held__unter">Virtual Visions aus Preding in der Steiermark entwickelt mit Unity und Unreal Engine, von der ersten Idee über den Prototyp bis zur Betreuung am Messestand.</p>
+    <div class="held__knoepfe">
+      <a class="knopf" href="demo.html">Projekt besprechen</a>
+      <a class="knopf knopf--neben" href="demo.html">+43 650 2601493</a>
+    </div>
+  </div>
+
+  <figure class="stereo" data-stereo style="--v: 1">
+    <div class="stereo__feld">
+      <div class="auge auge--links"><img src="assets/bilder/cnc.webp" width="1400" height="788" alt="Blick in die VR-Brille: virtuelle Werkhalle mit dem Titel „CNC-Milling Machine Introduction“"></div>
+      <div class="auge auge--rechts" aria-hidden="true"><img src="assets/bilder/cnc.webp" width="1400" height="788" alt=""></div>
+    </div>
+    <div class="stereo__regler">
+      <label for="brille">Brille aufsetzen</label>
+      <input id="brille" type="range" min="0" max="100" value="100" data-brille aria-describedby="brille-text">
+      <p id="brille-text" class="stereo__text" data-brille-text>In der Brille: ein Raum, den man greifen kann.</p>
+    </div>
+  </figure>
+</section>
+
+<section class="projekte" id="projekte" aria-labelledby="proj-titel">
+  <h2 id="proj-titel">Projekte, die man aufsetzen kann</h2>
+  <p class="projekte__intro">Ein Erlebnis, das Empathie weckt, ein Training an der Maschine und eine Bar, in der man mit den eigenen Händen mischt.</p>
+
+  <article class="projekt projekt--gross">
+    <div class="fassung"><img src="assets/bilder/memoria.webp" width="1400" height="788" loading="lazy" alt="Memoria: eine Hand blättert in einem Fotoalbum, der Raum liegt im Halbdunkel"></div>
+    <div class="projekt__text">
+      <p class="projekt__art">VR-Erlebnis, Unreal Engine</p>
+      <h3>Memoria</h3>
+      <p>Macht den fortschreitenden Gedächtnisverlust bei Demenz erfahrbar. Man kocht Tee, blättert in Alben, und mit der Zeit verblassen Bilder und Erinnerungen.</p>
+    </div>
+  </article>
+
+  <article class="projekt projekt--rechts projekt--ohne-bild">
+    <div class="projekt__text">
+      <p class="projekt__art">VR-Training</p>
+      <h3>CNC Machine</h3>
+      <p>Training an der CNC-Maschine: realistische Bedienung und Sicherheit, ohne dass eine echte Maschine stillsteht.</p>
+      <a class="textlink" href="#oben">Die Werkhalle oben in der Brille ansehen</a>
+    </div>
+  </article>
+
+  <article class="projekt projekt--klein">
+    <div class="fassung"><img src="assets/bilder/mixmaster.webp" width="1200" height="675" loading="lazy" alt="Schriftzug MixMasterVR in Blau auf Schwarz"></div>
+    <div class="projekt__text">
+      <p class="projekt__art">VR-Anwendung</p>
+      <h3>MixMasterVR</h3>
+      <p>Eine 3D-Bar, in der man Cocktails mischt, mit den eigenen Händen.</p>
+    </div>
+  </article>
+
+  <div class="werkstatt">
+    <h3>Aus der eigenen Werkstatt</h3>
+    <dl>
+      <div><dt>Physics Based UI</dt><dd>Unity-Paket: Bedienelemente in VR, die sich wie echte Knöpfe und Schalter verhalten.</dd></div>
+      <div><dt>Grabbing</dt><dd>VR-Framework: Gegenstände greifen und bewegen, ohne Controller.</dd></div>
+      <div><dt>Walking</dt><dd>VR-Fortbewegung: natürliches Gehen, mit Maßnahmen gegen Übelkeit.</dd></div>
+    </dl>
+    <a class="textlink" href="demo.html">Alle sechs Projekte ansehen</a>
+  </div>
+</section>
+
+<section class="insight" id="insight" aria-labelledby="ins-titel">
+  <div class="insight__kopf">
+    <p class="beta">Beta</p>
+    <h2 id="ins-titel">Immersive Insight macht aus einem Arbeitsablauf ein AR-Training</h2>
+    <p>Eine erfahrene Kraft macht den Ablauf einmal vor. Die KI zerlegt die Aufnahme in Schritte, und neue Kolleginnen und Kollegen folgen ihnen freihändig in der AR-Brille, an jedem Standort.</p>
+    <a class="knopf" href="demo.html">Demo anfragen</a>
+  </div>
+  <ol class="ablauf">
+    <li><b>Aufnehmen.</b> Den Ablauf einmal vormachen und aufzeichnen.</li>
+    <li><b>Analysieren.</b> Die KI erkennt die Arbeitsschritte. Hinweise und Notizen lassen sich ergänzen.</li>
+    <li><b>Trainieren.</b> Schritt für Schritt in AR, ohne Programmierkenntnisse.</li>
+  </ol>
+  <div class="werte">
+    <p><span class="wert">25 %</span> kürzere Trainingszeit</p>
+    <p><span class="wert">44 %</span> schnellere Ausführung</p>
+    <p><span class="wert">100 %</span> einheitlicher Ablauf</p>
+    <p class="werte__quelle">Angaben von Virtual Visions. Für Produktion und Fertigung, Medizin, Logistik, Softwareentwicklung und IT. Kosten auf Anfrage.</p>
+  </div>
+</section>
+
+<section class="leistungen" id="leistungen" aria-labelledby="leis-titel">
+  <div class="leistungen__bild fassung fassung--hoch"><img src="assets/bilder/messe.webp" width="1400" height="1050" loading="lazy" alt="Messestand mit zwei Bildschirmen, an denen eine VR-Anwendung läuft, davor vier Personen im Gespräch"></div>
+  <div class="leistungen__text">
+    <h2 id="leis-titel">Von der Idee bis zum Messestand</h2>
+    <div class="leistung">
+      <h3>Beratung und Prototyp</h3>
+      <p>Was lässt sich mit VR oder AR lösen, und lohnt es sich? Virtual Visions prüft die Machbarkeit, berät zur Technik und baut einen ersten Prototyp.</p>
+    </div>
+    <div class="leistung">
+      <h3>Software-Entwicklung</h3>
+      <p>Anwendungen in Unity und Unreal Engine, für mehrere Plattformen und so optimiert, dass sie in der Brille flüssig laufen.</p>
+    </div>
+    <div class="leistung">
+      <h3>Mithilfe bei Ausstellungen</h3>
+      <p>Technik stellen, einrichten und die VR- oder AR-Präsentation vor Ort betreuen, auf Messen und Ausstellungen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="team" aria-labelledby="team-titel">
+  <h2 id="team-titel">Zwei Gründer, zwei Blickwinkel</h2>
+  <div class="team__paar">
+    <figure class="person">
+      <div class="fassung fassung--auge-l"><img src="assets/bilder/daniel.webp" width="700" height="797" loading="lazy" alt="Porträt von Daniel Zirngast"></div>
+      <figcaption><b>Daniel Zirngast</b> Mitgründer, VR-Entwicklung. Verwandelt komplexe Ideen in virtuelle Welten, mit Blick fürs Detail.</figcaption>
+    </figure>
+    <figure class="person">
+      <div class="fassung fassung--auge-r"><img src="assets/bilder/bjarne.webp" width="700" height="798" loading="lazy" alt="Porträt von Bjarne Zimmer"></div>
+      <figcaption><b>Bjarne Zimmer</b> Mitgründer, Konzept und Technik. Bringt Konzepte und technische Lösungen zusammen.</figcaption>
+    </figure>
+  </div>
+  <p class="partner"><span>Partner und Netzwerk:</span> Startup Salzburg, Pionier Garage, Medizinische Universität Graz, Pack ma’s digital</p>
+</section>
+
+<section class="kontakt" id="kontakt" aria-labelledby="kon-titel">
+  <h2 id="kon-titel">Was soll man in Ihrem Projekt sehen?</h2>
+  <p>Ein kurzes Gespräch reicht für den Anfang: worum es geht, wer es nutzt und bis wann es fertig sein soll. Das Erstgespräch ist unverbindlich.</p>
+  <ul class="kontakt__wege">
+    <li><span>E-Mail</span><a href="demo.html">business.virtualvisions@gmail.com</a></li>
+    <li><span>Österreich</span><a href="demo.html">+43 650 2601493</a></li>
+    <li><span>Deutschland</span><a href="demo.html">+49 151 42851038</a></li>
+    <li><span>Sitz</span>Preding, Steiermark</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="fuss">
+  <nav aria-label="Weiteres">
+    <a href="demo.html">Instagram</a><a href="demo.html">YouTube</a><a href="demo.html">LinkedIn</a><a href="demo.html">Impressum</a><a href="demo.html">Datenschutz</a>
+  </nav>
+  <p class="fuss__demo"><a href="demo.html">Entwurf von Cross-Media</a>. Nicht die offizielle Website von Virtual Visions. Texte, Bilder und Angaben sind teils beispielhaft. Bilder: Virtual Visions.</p>
+</footer>
+
+<script src="assets/js/seite.js" defer></script>
+</body>
+</html>

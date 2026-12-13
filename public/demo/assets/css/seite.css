@@ -1,0 +1,138 @@
+/* Virtual Visions – Demo „Stereo“ (website-design, 14.12.2026)
+   Farben vom Betrieb: Schwarz/Gray-900 (#000/#111827), Weiß, Blau #3B82F6, Amber #FBBF24 (Beta).
+   Eigene Abstufung: Blau #2f5cf0 für Knöpfe (AA mit Weiß), #8fa9ff für Links auf Dunkel. */
+@font-face { font-family: "Anybody"; src: url("../fonts/anybody-wdth.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+@font-face { font-family: "Atkinson"; src: url("../fonts/atkinson-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson"; src: url("../fonts/atkinson-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --grund: #101114; --text: #f2f1ec; --leise: #b9bcc6; --akzent: #2f5cf0; --akzent-text: #fff;
+  --blau-hell: #8fa9ff; --linse: #3d6bff; --amber: #fbbf24; --papier: #f2f1ec; --tinte: #101114;
+  --schrift: "Atkinson", system-ui, sans-serif; --titel: "Anybody", "Arial Narrow", sans-serif;
+}
+h1, h2, h3 { font-weight: 800; font-stretch: 125%; letter-spacing: -.01em; }
+h1 { font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1; font-stretch: 104%; hyphens: auto; overflow-wrap: break-word; }
+h2 { font-size: clamp(1.8rem, 3.6vw, 3.1rem); font-stretch: 112%; hyphens: auto; overflow-wrap: break-word; }
+h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.05; }
+
+/* Kopf */
+.kopf { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 1.2rem; padding: .6rem var(--rand); background: rgba(16,17,20,.95); border-bottom: 1px solid #262833; }
+.marke { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; min-height: 44px; }
+.marke__bild { width: 36px; height: 36px; }
+.marke__wort { font: 800 1.15rem/1 var(--titel); font-stretch: 140%; letter-spacing: .01em; }
+.kopf__nav { display: flex; gap: .2rem; margin-left: auto; }
+.kopf__nav a { text-decoration: none; padding: .8rem .75rem; color: var(--leise); transition: color var(--schnell) var(--kurve); }
+.kopf__nav a:hover { color: var(--text); }
+.kopf__knopf { min-height: 44px; padding: .55rem 1rem; }
+@media (max-width: 900px) { .kopf__nav { display: none; } .kopf__knopf { margin-left: auto; } }
+@media (max-width: 400px) { .marke__wort { font-size: 1rem; } .kopf__knopf { padding: .5rem .7rem; font-size: .95rem; } }
+
+.knopf { border-radius: 999px; }
+.textlink { color: var(--blau-hell); font-weight: 700; display: inline-flex; min-height: 44px; align-items: center; }
+
+/* Linsen-Fassung für Bilder: unten zur Nase hin abgeschrägt */
+.fassung { overflow: hidden; border-radius: 26px 26px 26px 26px; background: #000; }
+.fassung img { width: 100%; height: 100%; object-fit: cover; }
+.fassung--auge-l { border-radius: 30% 22% 46% 24% / 24% 22% 40% 26%; }
+.fassung--auge-r { border-radius: 22% 30% 24% 46% / 22% 24% 26% 40%; }
+.fassung--hoch { border-radius: 40px 40px 120px 40px; }
+
+/* 1 Held mit Stereo-Bild */
+.held { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(3rem, 6vw, 5rem); max-width: none; }
+.held > * { max-width: none; }
+.held__unter { font-size: clamp(1.05rem, 1.4vw, 1.2rem); color: var(--leise); margin: 1rem 0 1.6rem; }
+.held__knoepfe { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+.stereo { margin: 0; }
+.stereo__feld { position: relative; aspect-ratio: 16 / 10; background: #000; border-radius: 28px; overflow: hidden; }
+.auge { position: absolute; inset: 0; }
+.auge img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--mittel) var(--kurve); }
+.auge--links {
+  clip-path: inset(calc((1 - var(--v)) * 10%) calc((1 - var(--v)) * 51.5%) calc((1 - var(--v)) * 10%) calc((1 - var(--v)) * 2%) round calc((1 - var(--v)) * 30%) calc((1 - var(--v)) * 18%) calc((1 - var(--v)) * 34%) calc((1 - var(--v)) * 30%));
+}
+.auge--rechts {
+  clip-path: inset(calc((1 - var(--v)) * 10%) calc((1 - var(--v)) * 2%) calc((1 - var(--v)) * 10%) calc((1 - var(--v)) * 51.5%) round calc((1 - var(--v)) * 18%) calc((1 - var(--v)) * 30%) calc((1 - var(--v)) * 30%) calc((1 - var(--v)) * 34%));
+}
+.auge--links img { transform: translateX(calc((1 - var(--v)) * -22%)) scale(calc(1 + (1 - var(--v)) * .18)); }
+.auge--rechts img { transform: translateX(calc((1 - var(--v)) * 22%)) scale(calc(1 + (1 - var(--v)) * .18)); }
+.auge::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: calc(1 - var(--v)); background: radial-gradient(ellipse 30% 46% at 26% 50%, transparent 62%, rgba(0,0,0,.45)), radial-gradient(ellipse 30% 46% at 74% 50%, transparent 62%, rgba(0,0,0,.45)); }
+.stereo__regler { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; align-items: center; margin-top: 1rem; }
+.stereo__regler label { font: 800 1rem/1 var(--titel); font-stretch: 130%; }
+.stereo__text { grid-column: 1 / -1; margin: 0; color: var(--leise); font-size: 1rem; min-height: 1.6em; }
+input[type=range] { width: 100%; min-height: 44px; accent-color: var(--linse); background: transparent; }
+html:not(.js) .stereo__regler { display: none; }
+@media (max-width: 900px) { .held { grid-template-columns: 1fr; } }
+
+/* 2 Projekte: ungleiches Raster */
+.projekte { padding-top: clamp(4rem, 8vw, 6.5rem); padding-bottom: clamp(5rem, 9vw, 8rem); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); max-width: none; }
+.projekte > * { max-width: none; }
+.projekte h2 { grid-column: 1 / 8; }
+.projekte__intro { grid-column: 1 / 7; color: var(--leise); margin: 0; }
+.projekt { display: grid; gap: 1rem; align-content: start; }
+.projekt--gross { grid-column: 1 / 8; }
+.projekt--rechts { grid-column: 8 / 13; margin-top: clamp(0rem, 10vw, 9rem); }
+.projekt--klein { grid-column: 3 / 8; }
+.projekt .fassung { aspect-ratio: 16 / 9; }
+.projekt__art { margin: 0; color: var(--blau-hell); font-size: .95rem; }
+.projekt__text p:last-child { color: var(--leise); }
+.werkstatt { grid-column: 8 / 13; align-self: end; border-top: 2px solid var(--linse); padding-top: 1.2rem; }
+.werkstatt dl { margin: 0 0 .6rem; }
+.werkstatt div { padding: .7rem 0; border-bottom: 1px solid #262833; }
+.werkstatt dt { font-weight: 700; }
+.werkstatt dd { margin: .15rem 0 0; color: var(--leise); }
+@media (max-width: 900px) {
+  .projekte > * { grid-column: 1 / -1 !important; margin-top: 0 !important; }
+}
+
+/* 3 Immersive Insight: heller Bruch */
+.insight { background: var(--papier); color: var(--tinte); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 4.5rem); padding-top: clamp(4.5rem, 9vw, 7rem); padding-bottom: clamp(4rem, 7vw, 5.5rem); max-width: none; }
+.insight > * { max-width: none; }
+.beta { display: inline-block; background: var(--amber); color: var(--tinte); font-weight: 700; padding: .2rem .7rem; border-radius: 999px; margin: 0 0 1rem; }
+.insight__kopf p:not(.beta) { color: #3a3d47; }
+.ablauf { list-style: none; counter-reset: a; margin: 0; padding: 0; align-self: center; }
+.ablauf li { counter-increment: a; position: relative; padding: 1.1rem 0 1.1rem 4rem; border-top: 2px solid var(--tinte); }
+.ablauf li:last-child { border-bottom: 2px solid var(--tinte); }
+.ablauf li::before { content: counter(a); position: absolute; left: 0; top: .7rem; font: 800 2.4rem/1 var(--titel); font-stretch: 150%; color: var(--akzent); }
+.werte { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, auto) 1fr; gap: 1rem clamp(1.5rem, 4vw, 3.5rem); align-items: end; border-top: 1px solid #c9c6bc; padding-top: 1.6rem; }
+.werte p { margin: 0; color: #3a3d47; }
+.wert { display: block; font: 800 clamp(2.4rem, 4.6vw, 3.8rem)/1 var(--titel); font-stretch: 150%; color: var(--tinte); }
+.werte__quelle { font-size: .95rem; max-width: 26em; justify-self: end; }
+@media (max-width: 900px) { .insight { grid-template-columns: 1fr; } .werte { grid-template-columns: 1fr 1fr; } .werte__quelle { grid-column: 1 / -1; justify-self: start; } }
+
+/* 4 Leistungen */
+.leistungen { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-top: clamp(5rem, 10vw, 8rem); padding-bottom: clamp(3.5rem, 6vw, 5rem); max-width: none; }
+.leistungen > * { max-width: none; }
+.leistungen__bild { aspect-ratio: 4 / 5; }
+.leistung { padding: 1.1rem 0; border-top: 1px solid #262833; }
+.leistung p { color: var(--leise); margin: .4rem 0 0; }
+@media (max-width: 900px) { .leistungen { grid-template-columns: 1fr; } .leistungen__bild { aspect-ratio: 4 / 3; } }
+
+/* 5 Team: zwei Augen */
+.team { padding-top: clamp(3.5rem, 7vw, 5.5rem); padding-bottom: clamp(5rem, 9vw, 7rem); }
+.team__paar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.4rem); max-width: 900px; margin-top: 1.5rem; }
+.person { margin: 0; }
+.person .fassung { aspect-ratio: 7 / 8; }
+.person figcaption { margin-top: .9rem; color: var(--leise); }
+.person b { display: block; color: var(--text); font: 800 1.3rem/1.1 var(--titel); font-stretch: 125%; margin-bottom: .3rem; }
+.partner { margin-top: 2rem; color: var(--leise); }
+.partner span { color: var(--text); font-weight: 700; }
+@media (max-width: 520px) { .team__paar { grid-template-columns: 1fr; } }
+
+/* 6 Kontakt */
+.kontakt { background: var(--akzent); color: #fff; padding-top: clamp(4rem, 8vw, 6rem); padding-bottom: clamp(4rem, 8vw, 6rem); max-width: none; }
+.kontakt h2 { max-width: 16em; }
+.kontakt p { color: #e6ebff; }
+.kontakt__wege { list-style: none; padding: 0; margin: 1.8rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem 2rem; }
+.kontakt__wege li { border-top: 1px solid rgba(255,255,255,.45); padding-top: .7rem; font-size: 1.1rem; overflow-wrap: anywhere; }
+.kontakt__wege span { display: block; font-size: .9rem; color: #dfe6ff; }
+.kontakt__wege a { color: #fff; font-weight: 700; display: inline-flex; min-height: 44px; align-items: center; }
+
+/* Fuß */
+.fuss { padding: 2rem var(--rand) 2.4rem; color: var(--leise); font-size: .9rem; }
+.fuss nav { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin-bottom: .8rem; }
+.fuss nav a { display: inline-flex; min-height: 44px; align-items: center; }
+.fuss__demo { max-width: none; }
+
+.projekt--ohne-bild { border: 2px solid var(--linse); border-radius: 26px; padding: clamp(1.4rem, 3vw, 2.2rem); align-self: start; }
+.projekt--ohne-bild h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+@media (max-width: 480px) { h1 { font-size: 1.9rem; } .held__knoepfe .knopf { flex: 1 1 100%; } }

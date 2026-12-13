@@ -1,0 +1,40 @@
+/* basis.css – nur Handwerk, kein Look. Farben, Schriften und Grundriss kommen aus dem Konzept.
+   In seite.css nach dieser Datei: :root-Werte überschreiben, @font-face, Grundriss. */
+:root {
+  --grund: #fff; --text: #111; --akzent: #c00; --akzent-text: #fff; --leise: #555;
+  --schrift: system-ui, sans-serif; --titel: var(--schrift);
+  --rand: clamp(1.1rem, 4vw, 3.5rem); --breite: 1240px;
+  --schnell: 140ms; --mittel: 260ms; --kurve: cubic-bezier(.4, 0, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { margin: 0; font: 400 1.0625rem/1.6 var(--schrift); color: var(--text); background: var(--grund); overflow-x: hidden; }
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 3px; }
+h1, h2, h3 { font-family: var(--titel); line-height: .96; margin: 0 0 .4em; text-wrap: balance; } /* nie unter .92: Umlaut-Punkte */
+p { margin: 0 0 1em; max-width: 36em; }
+:focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; }
+
+.sprung { position: absolute; left: 1rem; top: -4rem; z-index: 50; background: var(--text); color: var(--grund); padding: .7rem 1rem; }
+.sprung:focus { top: 1rem; }
+
+/* Knöpfe: Hauptknopf und Nebenknopf deutlich verschieden, Zustände für Maus, Tippen und Tastatur */
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 48px; padding: .75rem 1.3rem; font: inherit; font-weight: 600; text-decoration: none;
+  border: 2px solid var(--akzent); background: var(--akzent); color: var(--akzent-text); cursor: pointer;
+  transition: transform var(--schnell) var(--kurve), background-color var(--schnell) var(--kurve);
+}
+.knopf:hover { transform: translateY(-2px); }
+.knopf:active { transform: translateY(1px); }
+.knopf--neben { background: transparent; color: inherit; border-color: currentColor; }
+.knopf[disabled] { opacity: .55; cursor: default; transform: none; }
+.knopf[hidden] { display: none; }
+
+main > section { padding: clamp(4rem, 9vw, 7.5rem) var(--rand); } /* pro Abschnitt abwandeln, nie überall gleich */
+main > section > * { max-width: var(--breite); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
