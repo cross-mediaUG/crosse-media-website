@@ -1,0 +1,66 @@
+name: Vorschau (Branch)
+# Jeder Branch außer main wird als Vorschau unter https://www.cross-media.tech/vorschau/<branch>/ abgelegt.
+# Nicht für Suchmaschinen (noindex). Der nächste Deploy von main löscht alle Vorschauen wieder.
+on:
+  push:
+    branches-ignore: [ main, 'dependabot/**' ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vorschau-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  vorschau:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Node einrichten
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Branch-Namen prüfen
+        id: name
+        run: |
+          N=$(echo "${GITHUB_REF_NAME}" | tr -c 'a-zA-Z0-9-' '-' | sed 's/-*$//' | cut -c1-40)
+          [ -n "$N" ] || { echo "Branch-Name leer"; exit 1; }
+          echo "n=$N" >> "$GITHUB_OUTPUT"
+
+      - name: Bauen
+        env:
+          NEXT_BASE_PATH: /vorschau/${{ steps.name.outputs.n }}
+        run: |
+          npm ci
+          npm run build
+          rm -rf out/dreimann
+          printf '\n<IfModule mod_headers.c>\n  Header always set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n' >> out/.htaccess
+
+      - name: Upload per SFTP
+        uses: wlixcc/SFTP-Deploy-Action@da88a4dbe95286266bbac3c0b2b8284048d20c8f # v1.2.4
+        with:
+          username: ${{ secrets.SFTP_USER }}
+          server: ${{ secrets.SFTP_HOST }}
+          port: ${{ secrets.SFTP_PORT }}
+          ssh_private_key: ${{ secrets.SSH_KEY }}
+          local_path: './out/*'
+          remote_path: '/home/users/crossmedia/www/cross-media.tech/vorschau/${{ steps.name.outputs.n }}/'
+          delete_remote_files: true
+
+      - name: Sicherheits-Header (.htaccess) hochladen
+        uses: wlixcc/SFTP-Deploy-Action@da88a4dbe95286266bbac3c0b2b8284048d20c8f # v1.2.4
+        with:
+          username: ${{ secrets.SFTP_USER }}
+          server: ${{ secrets.SFTP_HOST }}
+          port: ${{ secrets.SFTP_PORT }}
+          ssh_private_key: ${{ secrets.SSH_KEY }}
+          local_path: './out/.htaccess'
+          remote_path: '/home/users/crossmedia/www/cross-media.tech/vorschau/${{ steps.name.outputs.n }}/'
+          delete_remote_files: false
+
+      - name: Link
+        run: echo "Vorschau https://www.cross-media.tech/vorschau/${{ steps.name.outputs.n }}/" >> "$GITHUB_STEP_SUMMARY"

@@ -1,28 +1,52 @@
 name: Deploy Next.js via SSH (SFTP)
 on:
   push:
-    branches: [ main ] # Falls dein Branch 'master' heißt, hier ändern
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-live
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: 🚚 Checkout Code
-        uses: actions/checkout@v4 # Aktualisiert auf v4
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: 🏗️ Install and Build
+      - name: Node einrichten
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Installieren und bauen
         run: |
-          npm install
+          npm ci
+          npm audit --audit-level=critical
           npm run build
-        # Wichtig: 'output: export' muss in deiner next.config.mjs stehen!
+        # 'output: export' in next.config.mjs erzeugt den Ordner out/
 
-      - name: 🚀 Upload via SFTP
-        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
+      - name: Upload per SFTP
+        uses: wlixcc/SFTP-Deploy-Action@da88a4dbe95286266bbac3c0b2b8284048d20c8f # v1.2.4
         with:
           username: ${{ secrets.SFTP_USER }}
           server: ${{ secrets.SFTP_HOST }}
-          port: ${{ secrets.SFTP_PORT }} # Das ist die 2222
+          port: ${{ secrets.SFTP_PORT }}
           ssh_private_key: ${{ secrets.SSH_KEY }}
-          local_path: './out/*' 
+          local_path: './out/*'
           remote_path: '/home/users/crossmedia/www/cross-media.tech/'
           delete_remote_files: true
+
+      - name: Sicherheits-Header (.htaccess) hochladen
+        uses: wlixcc/SFTP-Deploy-Action@da88a4dbe95286266bbac3c0b2b8284048d20c8f # v1.2.4
+        with:
+          username: ${{ secrets.SFTP_USER }}
+          server: ${{ secrets.SFTP_HOST }}
+          port: ${{ secrets.SFTP_PORT }}
+          ssh_private_key: ${{ secrets.SSH_KEY }}
+          local_path: './out/.htaccess'
+          remote_path: '/home/users/crossmedia/www/cross-media.tech/'
+          delete_remote_files: false
