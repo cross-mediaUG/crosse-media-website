@@ -19,8 +19,6 @@ Options -Indexes
   # Im App Store ist cross-media.tech/dreimann/impressum/ als Datenschutz-Link eingetragen (seit 03.12.2026 404).
   # Dorthin, wo Impressum und Datenschutz für Dreimann jetzt stehen. Die spezielle Regel muss vor der allgemeinen stehen.
   RedirectMatch 302 ^/dreimann/impressum/?$ https://dreimann-app.de/impressum/
-  # /privacy-policy: Datenschutz steht jetzt im Impressum (wie bei Dreimann)
-  RedirectMatch 301 ^/privacy-policy/?$ /impressum/
   RedirectMatch 302 ^/dreimann(/.*)?$ https://dreimann-app.de/
 </IfModule>
 <IfModule mod_headers.c>

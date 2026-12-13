@@ -136,14 +136,6 @@ export default function CrossMediaImpressumPage() {
                             dich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. beim Bayerischen Landesamt für
                             Datenschutzaufsicht.
                         </p>
-                        <p>
-                            <strong className="text-white">6. Unsere Apps:</strong> Die Datenschutzhinweise zur App
-                            „Dreimann“ findest du auf{" "}
-                            <a href="https://dreimann-app.de/impressum/" className="text-cyan-400 hover:text-cyan-300 hover:underline">
-                                dreimann-app.de/impressum
-                            </a>
-                            .
-                        </p>
                     </section>
                 </div>
             </div>
