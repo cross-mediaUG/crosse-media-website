@@ -7,8 +7,8 @@ const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Cross Media",
-  description: "Cross Media - Work in Progress",
+  title: "Cross Media – Video, Websites und Apps",
+  description: "Cross-Media UG aus dem Allgäu: Videoschnitt, moderne Websites, Apps und Medienkonzepte aus einer Hand.",
 
   verification: {
     google: "RO4tYi_CHxvnbb0Bc0b6w_1t0GjGYybOC5VaYF0S0sY",
