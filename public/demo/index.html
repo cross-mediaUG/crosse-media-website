@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Visions – VR- und AR-Anwendungen aus der Steiermark</title>
+<meta name="description" content="Virtual Visions aus Preding entwickelt VR- und AR-Anwendungen für Training, Simulation und Messen, mit Unity und Unreal Engine. Dazu die AR-Trainingsplattform Immersive Insight.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E1016">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/hanken-grotesk-vf.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/seite.css">
+</head>
+<body>
+<!-- Demo „Durchblick“ (Skill website-modernisieren, Modus Demo). Grundaufbau: reale Welt auf hellem Grund, die AR-Linse legt die virtuelle Ebene darüber. -->
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ringe" viewBox="0 0 64 64">
+      <circle cx="25" cy="32" r="14" fill="none" stroke="currentColor" stroke-width="5"/>
+      <circle cx="39" cy="32" r="14" fill="none" stroke="var(--ring2, #3B82F6)" stroke-width="5"/>
+      <path d="M32 19.88A14 14 0 0 1 32 44.12A14 14 0 0 1 32 19.88z" fill="var(--ring2, #3B82F6)"/>
+    </symbol>
+    <!-- Werkbank mit Fräsmaschine, Strichzeichnung. Wird zweimal benutzt: real (Tinte) und virtuell (Blau). -->
+    <symbol id="werkbank" viewBox="0 0 800 600">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M30 560H770"/>
+        <path d="M70 410H730V428H70Z"/>
+        <path d="M100 428V560M700 428V560M110 470H250M110 470V560M250 470V560"/>
+        <path d="M130 480H230M130 505H230"/>
+        <!-- Werkzeugkiste -->
+        <path d="M110 410V352H250V410M110 372H250M160 352V336H200V352"/>
+        <!-- Maschinenfuß und Säule -->
+        <path d="M370 410V392H560V410"/>
+        <path d="M470 392V126H540V392"/>
+        <path d="M486 150V370M524 150V370" stroke-dasharray="3 7"/>
+        <!-- Kopf und Spindel -->
+        <path d="M330 104H560V196H330Z"/>
+        <path d="M346 122H430M346 138H400"/>
+        <path d="M402 196V258H430V196M408 258L416 286L424 258"/>
+        <!-- Handrad -->
+        <circle cx="575" cy="150" r="24"/>
+        <circle cx="575" cy="150" r="5"/>
+        <path d="M575 126V174M551 150H599"/>
+        <!-- Schraubstock und Werkstück -->
+        <path d="M352 392V364H476V392M366 364V346H382V364M446 364V346H462V364"/>
+        <path d="M384 348H444V330H384Z"/>
+        <path d="M476 378H498M498 370V386"/>
+        <!-- Schutztür -->
+        <path d="M318 214H462V392" stroke-dasharray="10 6"/>
+        <path d="M318 214V392"/>
+        <path d="M448 280V320" stroke-width="5"/>
+        <!-- Bedienpult -->
+        <path d="M600 410V230M580 230H712V412"/>
+        <path d="M594 128H708V222H594Z"/>
+        <path d="M606 140H696V188H606Z"/>
+        <path d="M612 152H648M612 164H676M612 176H640"/>
+        <circle cx="616" cy="205" r="6"/><circle cx="636" cy="205" r="6"/><circle cx="656" cy="205" r="6"/>
+        <circle cx="688" cy="204" r="11"/>
+        <path d="M594 222L600 230M708 222L712 230"/>
+        <!-- Kabel -->
+        <path d="M594 176C560 190 560 220 540 232"/>
+        <!-- Lampe -->
+        <path d="M250 40V70M220 96H280L266 70H234Z"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="kopf">
+  <div class="wrap kopf__zeile">
+    <a class="marke" href="#inhalt" aria-label="Virtual Visions, zum Seitenanfang">
+      <svg class="marke__bild" aria-hidden="true"><use href="#ringe"/></svg>
+      <span class="marke__wort">Virtual<br>Visions</span>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#projekte">Projekte</a>
+      <a href="#insight">Immersive Insight</a>
+      <a href="#leistungen">Leistungen</a>
+      <a href="#team">Team</a>
+      <a href="demo.html" lang="en" class="nav__sprache">EN</a>
+    </nav>
+    <a class="knopf knopf--klein" href="#kontakt">Kontakt</a>
+  </div>
+</header>
+
+<main id="inhalt">
+
+<!-- 1 · Durchblick -->
+<section class="held" aria-labelledby="h-held">
+  <div class="wrap held__raster">
+    <div class="held__text">
+      <p class="kennung"><svg aria-hidden="true"><use href="#ringe"/></svg>VR · AR · Preding, Steiermark</p>
+      <h1 id="h-held">VR- und AR-Anwendungen für Training, Simulation und Messe</h1>
+      <p class="held__satz">Wir entwickeln maßgeschneiderte Software mit Unity und Unreal Engine, von der ersten Idee über den Prototyp bis zur Betreuung am Messestand.</p>
+      <div class="held__knoepfe">
+        <a class="knopf" href="demo.html">Projekt besprechen</a>
+        <a class="knopf knopf--rand" href="demo.html">+43 650 2601493</a>
+      </div>
+    </div>
+
+    <figure class="linse" data-schritt="1">
+      <div class="linse__buehne" tabindex="0" role="group" aria-roledescription="AR-Vorschau" aria-label="AR-Linse über einer Werkbank. Mit den Pfeiltasten verschieben oder einen Schritt wählen.">
+        <svg class="linse__real" viewBox="0 0 800 600" aria-hidden="true"><use href="#werkbank"/></svg>
+        <div class="linse__virtuell" aria-hidden="true">
+          <svg viewBox="0 0 800 600">
+            <use href="#werkbank" class="linse__linien"/>
+            <g class="ar">
+              <rect class="ar__teil" x="384" y="330" width="60" height="18"/>
+              <path class="ar__pfeil" d="M396 318V300M432 318V300M392 306L396 300L400 306M428 306L432 300L436 306"/>
+              <path class="ar__pfeil" d="M330 302H436M426 294L438 302L426 310"/>
+              <rect class="ar__teil" x="606" y="140" width="90" height="48"/>
+              <circle class="ar__teil" cx="688" cy="204" r="11"/>
+              <g class="ar__marke" transform="translate(414 372)"><circle r="16"/><text y="6">1</text></g>
+              <g class="ar__marke" transform="translate(270 250)"><circle r="16"/><text y="6">2</text></g>
+              <g class="ar__marke" transform="translate(651 112)"><circle r="16"/><text y="6">3</text></g>
+              <g class="ar__marke" transform="translate(716 250)"><circle r="16"/><text y="6">4</text></g>
+              <text class="ar__text" x="372" y="452">EINSPANNEN</text>
+              <text class="ar__text" x="246" y="222">TÜR ZU</text>
+              <text class="ar__text" x="612" y="86">NULLPUNKT</text>
+              <text class="ar__text" x="650" y="290">START</text>
+            </g>
+          </svg>
+        </div>
+        <span class="linse__rand" aria-hidden="true"></span>
+      </div>
+      <figcaption class="linse__pult">
+        <ol class="linse__schritte">
+          <li><button type="button" data-ziel="1" aria-pressed="true"><span>1</span>Werkstück einspannen</button></li>
+          <li><button type="button" data-ziel="2" aria-pressed="false"><span>2</span>Schutztür schließen</button></li>
+          <li><button type="button" data-ziel="3" aria-pressed="false"><span>3</span>Nullpunkt setzen</button></li>
+          <li><button type="button" data-ziel="4" aria-pressed="false"><span>4</span>Programm starten</button></li>
+        </ol>
+        <p class="linse__hinweis" aria-live="polite">So sieht ein AR-Training aus: Die Linse zeigt den nächsten Handgriff direkt an der Maschine.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2 · Projekte -->
+<section class="abschnitt" id="projekte" aria-labelledby="h-projekte">
+  <div class="wrap">
+    <div class="kopfzeile">
+      <p class="nummer"><svg aria-hidden="true"><use href="#ringe"/></svg>01 · Projekte</p>
+      <h2 id="h-projekte">Projekte, die man aufsetzen kann</h2>
+      <p class="einleitung">Ein Erlebnis, das Empathie weckt, ein Training an der Maschine und eine Bar, in der man mischt. Dazu Werkzeuge, die wir für die eigenen Projekte gebaut haben.</p>
+    </div>
+
+    <div class="projekte">
+      <a class="projekt projekt--gross" href="demo.html">
+        <span class="projekt__bild"><img src="assets/bilder/memoria.webp" width="1400" height="788" alt="Memoria: eine Hand blättert in einem Fotoalbum, der Raum liegt im Halbdunkel" loading="lazy"></span>
+        <span class="projekt__info">
+          <span class="projekt__art">VR-Erlebnis · Unreal Engine</span>
+          <span class="projekt__name">Memoria</span>
+          <span class="projekt__text">Macht den fortschreitenden Gedächtnisverlust bei Demenz erfahrbar. Man kocht Tee, blättert in Alben, und mit der Zeit verblassen Bilder und Erinnerungen.</span>
+        </span>
+      </a>
+      <a class="projekt" href="demo.html">
+        <span class="projekt__bild"><img src="assets/bilder/cnc.webp" width="1400" height="788" alt="CNC Machine: virtuelle Werkhalle mit Titel des Trainings" loading="lazy"></span>
+        <span class="projekt__art">VR-Training</span>
+        <span class="projekt__name">CNC Machine</span>
+        <span class="projekt__text">Training an der CNC-Maschine: realistische Bedienung und Sicherheit, ohne dass eine echte Maschine stillsteht.</span>
+      </a>
+      <a class="projekt" href="demo.html">
+        <span class="projekt__bild"><img src="assets/bilder/mixmaster.webp" width="1200" height="675" alt="Schriftzug MixMasterVR in Blau auf Schwarz" loading="lazy"></span>
+        <span class="projekt__art">VR-Anwendung</span>
+        <span class="projekt__name">MixMasterVR</span>
+        <span class="projekt__text">Eine 3D-Bar, in der man Cocktails mischt, mit den eigenen Händen.</span>
+      </a>
+    </div>
+
+    <div class="werkzeuge">
+      <p class="werkzeuge__titel">Aus der eigenen Werkstatt</p>
+      <ul>
+        <li><span>Unity-Paket</span>Physics Based UI <em>Bedienelemente in VR, die sich wie echte Knöpfe und Schalter verhalten</em></li>
+        <li><span>VR-Framework</span>Grabbing <em>Greifen und Bewegen von Objekten ohne Controller</em></li>
+        <li><span>VR-Fortbewegung</span>Walking <em>Natürliches Gehen mit Maßnahmen gegen Übelkeit</em></li>
+      </ul>
+      <a class="textlink" href="demo.html">Alle sechs Projekte ansehen</a>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Immersive Insight -->
+<section class="abschnitt abschnitt--nacht" id="insight" aria-labelledby="h-insight">
+  <div class="wrap insight">
+    <div class="insight__text">
+      <p class="nummer"><svg aria-hidden="true"><use href="#ringe"/></svg>02 · Eigenes Produkt <span class="beta">Beta</span></p>
+      <h2 id="h-insight">Immersive Insight macht aus einem Arbeitsablauf ein AR-Training</h2>
+      <p class="einleitung">Eine erfahrene Kraft macht den Ablauf einmal vor. Die KI zerlegt die Aufnahme in Schritte, und neue Kolleginnen und Kollegen folgen ihnen freihändig in der AR-Brille, an jedem Standort.</p>
+      <ol class="ablauf">
+        <li><b>Aufnehmen</b><span>Den Ablauf einmal vormachen und aufzeichnen.</span></li>
+        <li><b>Analysieren</b><span>Die KI erkennt die Arbeitsschritte. Hinweise und Notizen lassen sich ergänzen.</span></li>
+        <li><b>Trainieren</b><span>Schritt für Schritt in AR, ohne Programmierkenntnisse.</span></li>
+      </ol>
+      <div class="held__knoepfe">
+        <a class="knopf knopf--hell" href="demo.html">Demo anfragen</a>
+        <a class="textlink textlink--hell" href="demo.html">Mehr über Immersive Insight</a>
+      </div>
+    </div>
+    <div class="insight__zahlen">
+      <img src="assets/bilder/insight.webp" width="800" height="800" alt="Logo von Immersive Insight: Kopf mit AR-Brille und Netz aus Datenpunkten" loading="lazy">
+      <dl>
+        <div><dt>25<small>%</small></dt><dd>kürzere Trainingszeit</dd></div>
+        <div><dt>44<small>%</small></dt><dd>schnellere Ausführung</dd></div>
+        <div><dt>100<small>%</small></dt><dd>einheitlicher Ablauf</dd></div>
+      </dl>
+      <p class="insight__fuer">Für Produktion und Fertigung, Medizin und Logistik, Softwareentwicklung und IT. Kosten auf Anfrage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Leistungen -->
+<section class="abschnitt" id="leistungen" aria-labelledby="h-leistungen">
+  <div class="wrap leistungen">
+    <div>
+      <p class="nummer"><svg aria-hidden="true"><use href="#ringe"/></svg>03 · Leistungen</p>
+      <h2 id="h-leistungen">Von der Idee bis zum Messestand</h2>
+      <ol class="leistungsliste">
+        <li>
+          <h3>Beratung und Ideenentwicklung</h3>
+          <p>Was lässt sich mit VR oder AR lösen, und lohnt es sich? Wir prüfen die Machbarkeit, beraten zur Technik und bauen einen ersten Prototyp.</p>
+        </li>
+        <li>
+          <h3>Software-Entwicklung</h3>
+          <p>Maßgeschneiderte Anwendungen in Unity und Unreal Engine, für mehrere Plattformen und so optimiert, dass sie in der Brille flüssig laufen.</p>
+        </li>
+        <li>
+          <h3>Mithilfe bei Ausstellungen</h3>
+          <p>Wir stellen die Technik, richten sie ein und betreuen Ihre VR- oder AR-Präsentation vor Ort auf Messen und Ausstellungen.</p>
+        </li>
+      </ol>
+    </div>
+    <div class="leistungen__bilder">
+      <img class="leistungen__messe" src="assets/bilder/messe.webp" width="1400" height="1050" alt="Messestand mit zwei Bildschirmen, an denen eine VR-Anwendung läuft, davor vier Personen im Gespräch" loading="lazy">
+      <img class="leistungen__vr" src="assets/bilder/vr-erlebnis.webp" width="1400" height="933" alt="Person mit VR-Brille greift in einem abgedunkelten Raum in die Luft" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Team -->
+<section class="abschnitt abschnitt--flaeche" id="team" aria-labelledby="h-team">
+  <div class="wrap">
+    <p class="nummer"><svg aria-hidden="true"><use href="#ringe"/></svg>04 · Team</p>
+    <h2 id="h-team">Zwei Gründer, zwei Blickwinkel</h2>
+    <div class="team">
+      <article class="person">
+        <img src="assets/bilder/daniel.webp" width="700" height="797" alt="Porträt von Daniel Zirngast" loading="lazy">
+        <div>
+          <h3>Daniel Zirngast</h3>
+          <p class="person__rolle">Mitgründer · VR-Entwicklung</p>
+          <p>Mit seiner Erfahrung in der VR-Entwicklung und seinem Blick fürs Detail verwandelt Daniel komplexe Ideen in virtuelle Welten.</p>
+        </div>
+      </article>
+      <article class="person">
+        <img src="assets/bilder/bjarne.webp" width="700" height="798" alt="Porträt von Bjarne Zimmer" loading="lazy">
+        <div>
+          <h3>Bjarne Zimmer</h3>
+          <p class="person__rolle">Mitgründer · Konzept und Technik</p>
+          <p>Bjarne bringt Konzepte und technische Lösungen zusammen, für VR-Erlebnisse, die nachhaltig beeindrucken.</p>
+        </div>
+      </article>
+    </div>
+    <div class="partner">
+      <p>Partner und Netzwerk</p>
+      <ul>
+        <li>Startup Salzburg</li>
+        <li>Pionier Garage</li>
+        <li>Medizinische Universität Graz</li>
+        <li>Pack ma’s digital</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Kontakt -->
+<section class="abschnitt abschnitt--nacht" id="kontakt" aria-labelledby="h-kontakt">
+  <div class="wrap kontakt">
+    <div>
+      <p class="nummer"><svg aria-hidden="true"><use href="#ringe"/></svg>05 · Kontakt</p>
+      <h2 id="h-kontakt">Erzählen Sie uns, was man in Ihrem Projekt sehen soll</h2>
+      <p class="einleitung">Ein kurzes Gespräch reicht für den Anfang: worum es geht, wer es nutzt und bis wann es fertig sein soll. Das Erstgespräch ist unverbindlich.</p>
+    </div>
+    <ul class="kontaktwege">
+      <li><span>E-Mail</span><a href="demo.html">business.virtualvisions@gmail.com</a></li>
+      <li><span>Österreich</span><a href="demo.html">+43 650 2601493</a></li>
+      <li><span>Deutschland</span><a href="demo.html">+49 151 42851038</a></li>
+      <li><span>Sitz</span>Preding, Steiermark</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap">
+    <div class="fuss__zeile">
+      <a class="marke marke--hell" href="#inhalt" aria-label="Virtual Visions, zum Seitenanfang">
+        <svg class="marke__bild" aria-hidden="true"><use href="#ringe"/></svg>
+        <span class="marke__wort">Virtual<br>Visions</span>
+      </a>
+      <ul class="fuss__links">
+        <li><a href="demo.html">Instagram</a></li>
+        <li><a href="demo.html">YouTube</a></li>
+        <li><a href="demo.html">LinkedIn</a></li>
+        <li><a href="demo.html">Impressum</a></li>
+        <li><a href="demo.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <p class="fuss__klein">© 2026 Virtual Visions OG</p>
+    <p class="fuss__klein">Entwurf von <a href="demo.html">Cross-Media</a>. Nicht die offizielle Website von Virtual Visions. Texte, Bilder und Angaben sind teils beispielhaft.</p>
+  </div>
+</footer>
+
+<script src="assets/js/seite.js" defer></script>
+</body>
+</html>
