@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ritterkeller Kempten – Kellerclub im Gewölbe von 1363</title>
+<meta name="description" content="Der Ritterkeller in Kempten: Rock, Punk und Bier im gotischen Gewölbe an der Stadtmauer, mit Biergarten. Donnerstag bis Samstag ab 20 Uhr.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e0c0b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/big-shoulders-vf.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/seite.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+
+<header class="kopf">
+  <a class="marke" href="#oben" aria-label="Ritterkeller, nach oben">
+    <svg class="marke__bild" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 62V32A42 42 0 0 1 32 2A42 42 0 0 1 58 32V62Z" fill="#e3120b"/><path d="M16 62V36A30 30 0 0 1 32 14A30 30 0 0 1 48 36V62Z" fill="#0e0c0b"/><path d="M25 62V42A18 18 0 0 1 32 27A18 18 0 0 1 39 42V62Z" fill="#e3120b"/></svg>
+    <span class="marke__wort">Ritterkeller</span>
+  </a>
+  <nav class="kopf__nav" aria-label="Abschnitte">
+    <a href="#plakatwand">Plakatwand</a>
+    <a href="#gewoelbe">Gewölbe</a>
+    <a href="#club">Clubabend</a>
+    <a href="#anfahrt">Anfahrt</a>
+  </nav>
+  <a class="knopf knopf--rot kopf__ruf" href="demo.html">Anrufen</a>
+</header>
+
+<main id="inhalt">
+
+<!-- 1 Aushang: Kernnutzen (offen? wo? wie rein?) -->
+<section class="aushang" id="oben">
+  <div class="aushang__text">
+    <p class="stempel" data-status aria-live="polite">Do 20–1 · Fr, Sa 20–3 Uhr</p>
+    <h1 class="riesig">Rock, Punk und Bier im Gewölbe von <span class="rot">1363</span></h1>
+    <p class="lead">Der Ritterkeller in Kempten. Kellerclub unter der Burghalde, mit Biergarten, seit 1985 von Musikern für Musik gemacht.</p>
+    <dl class="zeiten" aria-label="Öffnungszeiten">
+      <div><dt>Donnerstag</dt><dd>20 – 1 Uhr</dd></div>
+      <div><dt>Freitag, Samstag</dt><dd>20 – 3 Uhr</dd></div>
+      <div><dt>Biergarten</dt><dd>bis 24 Uhr</dd></div>
+    </dl>
+    <div class="aushang__knoepfe">
+      <a class="knopf knopf--rot" href="#anfahrt">Weg zum Eingang</a>
+      <a class="knopf knopf--hell" href="demo.html">0831 15702 anrufen</a>
+    </div>
+  </div>
+  <figure class="plakat plakat--foto aushang__bild">
+    <span class="klebeband klebeband--l" aria-hidden="true"></span>
+    <span class="klebeband klebeband--r" aria-hidden="true"></span>
+    <img src="assets/bilder/fassade-xerox.webp" width="1100" height="1026" alt="Der Ritterkeller von der Straße: Hausfassade mit Erker, Fraktur-Schriftzug „Ritterkeller“ und Schild „Bierkeller seit 1829“ über dem Eingang">
+    <span class="aufkleber" aria-hidden="true">Bierkeller<br>seit 1829</span>
+  </figure>
+  <div class="band" role="note" aria-label="Aktuell">
+    <p><span>23.12. bis 2.1. täglich geöffnet</span><span aria-hidden="true">+++</span><span>Vollmondparty Freitag, 22. Januar</span><span aria-hidden="true">+++</span><span>Freitag und Samstag Clubabend</span></p>
+  </div>
+</section>
+
+<!-- 2 Kreatives Element: Plakatwand -->
+<section class="wand" id="plakatwand" aria-labelledby="wand-titel">
+  <div class="wand__kopf">
+    <p class="kicker">Plakatwand</p>
+    <h2 id="wand-titel" class="gross">Überklebt seit 1985</h2>
+    <p>Auf dieser Bühne standen D.O.A. aus Vancouver, Abuela Coca aus Montevideo und die Kemptener Nachwuchsbands als Support. Unter jedem Plakat klebt ein älteres. Reißt es ab.</p>
+    <div class="wand__steuer">
+      <button class="knopf knopf--rot" type="button" data-abreissen>Plakat abreißen</button>
+      <button class="knopf knopf--hell" type="button" data-ankleben hidden>Alle wieder ankleben</button>
+      <p class="zaehler" data-zaehler aria-live="polite">Schicht 1 von 10</p>
+    </div>
+  </div>
+
+  <div class="stapel" data-stapel>
+    <!-- oberstes Plakat zuerst -->
+    <article class="flyer flyer--a" data-jahr="2025">
+      <p class="flyer__datum">Fr 25. Juli 2025</p>
+      <h3 class="flyer__band">D.O.A.</h3>
+      <p class="flyer__zeile">Die Kultlegende aus Vancouver kehrt zurück</p>
+      <p class="flyer__klein">Seit 1978, über 4500 Shows auf 5 Kontinenten. Metal, Punk, Rock’n’Roll bis Ska und Hardcore.</p>
+    </article>
+    <article class="flyer flyer--b" data-jahr="2008">
+      <p class="flyer__datum">Do 16. Okt 2008</p>
+      <h3 class="flyer__band">The Chuck Norris Experiment</h3>
+      <p class="flyer__zeile">+ The Kendolls</p>
+      <p class="flyer__klein">Rock’n’Roll aus Göteborg. Wer unsere Bühne kennt, darf sich freuen.</p>
+    </article>
+    <article class="flyer flyer--c" data-jahr="2008">
+      <p class="flyer__datum">Mi 1. Okt 2008 · Eintritt 7 €</p>
+      <h3 class="flyer__band">Abuela Coca</h3>
+      <p class="flyer__zeile">Aus Montevideo, Uruguay</p>
+      <p class="flyer__klein">Rock mit Reggae, Ska, Salsa und Rumba. Selten ging das Publikum so mit.</p>
+    </article>
+    <article class="flyer flyer--d" data-jahr="2008">
+      <p class="flyer__datum">Do 10. April 2008</p>
+      <h3 class="flyer__band">Grantig</h3>
+      <p class="flyer__zeile">+ Bloated Goat</p>
+    </article>
+    <article class="flyer flyer--a" data-jahr="2008">
+      <p class="flyer__datum">Di 11. März 2008</p>
+      <h3 class="flyer__band">Low Budgets</h3>
+      <p class="flyer__zeile">+ The Durango Riots</p>
+    </article>
+    <article class="flyer flyer--c" data-jahr="2008">
+      <p class="flyer__datum">Mi 13. Feb 2008</p>
+      <h3 class="flyer__band">Kevin K.</h3>
+      <p class="flyer__zeile">+ Slamdunk</p>
+    </article>
+    <article class="flyer flyer--b" data-jahr="2007">
+      <p class="flyer__datum">Di 13. Nov 2007</p>
+      <h3 class="flyer__band">Down And Away</h3>
+      <p class="flyer__zeile">Support: Gung Fu</p>
+    </article>
+    <article class="flyer flyer--d" data-jahr="2007">
+      <p class="flyer__datum">So 22. April 2007</p>
+      <h3 class="flyer__band">She-Male Trouble</h3>
+      <p class="flyer__zeile">Support: The Nerves</p>
+    </article>
+    <article class="flyer flyer--a" data-jahr="2007">
+      <p class="flyer__datum">Mi 11. April 2007</p>
+      <h3 class="flyer__band">Berri Txarrak</h3>
+      <p class="flyer__zeile">Support: Francesco</p>
+    </article>
+    <article class="flyer flyer--erste" data-jahr="1985">
+      <p class="flyer__datum">Das allererste Konzert</p>
+      <h3 class="flyer__band">Toxic Reason</h3>
+      <p class="flyer__zeile">Um Mitternacht kam die Polizei zur Kontrolle</p>
+      <p class="flyer__klein">Die Stadt wollte Blasmusik, der Wirt wollte Rock. Er bekam die Konzession, und das Konzert wurde Kult.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 3 Gewölbe: Geschichte als Mauer -->
+<section class="gewoelbe" id="gewoelbe" aria-labelledby="gew-titel">
+  <div class="gewoelbe__kopf">
+    <p class="kicker">Das Gewölbe</p>
+    <h2 id="gew-titel" class="gross">Drei Gewölbe an der Stadtmauer</h2>
+    <p>Der Ritterkeller liegt am Fuß der Burghalde und steht unter Denkmalschutz. Im Kern wohl gotisch. Weil das Gewölbe dem Star-Club in Hamburg ähnelt, heißt er bei vielen bis heute Starclub.</p>
+  </div>
+  <ol class="mauer">
+    <li class="stein"><span class="stein__jahr">56 v. Chr.</span><span class="stein__text">Strabon erwähnt Cambodunum, die Siedlung, aus der Kempten wird.</span></li>
+    <li class="stein stein--breit"><span class="stein__jahr">1363</span><span class="stein__text">Die Stadtmauer entsteht. Das dritte Gewölbe im Osten wird an sie angebaut.</span></li>
+    <li class="stein"><span class="stein__jahr">1829</span><span class="stein__text">Die Stadt verkauft das Grundstück für den „Mohrenwirthskeller“. Bierkeller seitdem.</span></li>
+    <li class="stein stein--rot"><span class="stein__jahr">1985</span><span class="stein__text">Studenten, selbst Musiker, suchen einen Ort für Konzerte. Hanspeter „Pit“ Hold pachtet den leeren Keller.</span></li>
+    <li class="stein stein--breit"><span class="stein__jahr">heute</span><span class="stein__text">Alternative Rock und Independent fern der Charts. Die Studenten von damals treffen hier auf die nächste Generation.</span></li>
+  </ol>
+  <figure class="plakat plakat--foto gewoelbe__bild">
+    <span class="klebeband klebeband--l" aria-hidden="true"></span>
+    <img src="assets/bilder/haus-xerox.webp" width="1400" height="1050" loading="lazy" alt="Das Haus des Ritterkellers mit Außentreppe, darüber am Hang die Burghalde">
+  </figure>
+</section>
+
+<!-- 4 Clubabend: wie komme ich rein -->
+<section class="club" id="club" aria-labelledby="club-titel">
+  <div class="club__text">
+    <p class="kicker kicker--dunkel">Freitag, Samstag, vor Feiertagen</p>
+    <h2 id="club-titel" class="gross">Clubabend mit Ausweis</h2>
+    <p>An diesen Abenden ist der Ritterkeller ein nichtöffentlicher Club. Reinkommen ist trotzdem einfach, auch für mitgebrachte Freunde:</p>
+    <ol class="schritte">
+      <li><b>Beitrittserklärung ausfüllen</b>, leserlich. Liegt an der Tür oder <a href="demo.html">hier zum Herunterladen</a>.</li>
+      <li><b>An der Einlasskontrolle abgeben.</b></li>
+      <li><b>Kleinen einmaligen Beitrag bar zahlen.</b> Den Rest nach Steuer und Aufwand spendet der Club an gemeinnützige Organisationen.</li>
+      <li><b>Clubausweis mitnehmen.</b> Er verschafft euch manchmal auch Vorteile.</li>
+    </ol>
+  </div>
+  <div class="ausweis" role="img" aria-label="Muster eines Clubausweises">
+    <div class="ausweis__kopf">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 62V32A42 42 0 0 1 32 2A42 42 0 0 1 58 32V62Z" fill="#ece5d6"/><path d="M16 62V36A30 30 0 0 1 32 14A30 30 0 0 1 48 36V62Z" fill="#5b1010"/><path d="M25 62V42A18 18 0 0 1 32 27A18 18 0 0 1 39 42V62Z" fill="#ece5d6"/></svg>
+      <span>Ritterkeller</span>
+    </div>
+    <p class="ausweis__titel">Clubausweis</p>
+    <p class="ausweis__motto">Club der hübschen Burgfräuleins und edlen Ritter</p>
+    <div class="ausweis__felder">
+      <span>Name</span><span class="linie"></span>
+      <span>Nr.</span><span class="linie"></span>
+    </div>
+  </div>
+</section>
+
+<!-- 5 Biergarten und Umwelt als Kassenbon -->
+<section class="bon-abschnitt" aria-labelledby="bon-titel">
+  <div class="bon-abschnitt__text">
+    <p class="kicker">Biergarten bis 24 Uhr</p>
+    <h2 id="bon-titel" class="gross">Bier aus der Region, Abfall kaum</h2>
+    <p>Der Ritterkeller hat das Bayerische Umweltsiegel dreimal in Gold bekommen. Das war schon so, bevor die Stadt Wertstoffinseln hatte.</p>
+  </div>
+  <div class="bon" aria-label="Umweltbilanz als Kassenbon">
+    <p class="bon__kopf">Ritterkeller · Kempten<br>Umweltbilanz</p>
+    <ul class="bon__posten">
+      <li><span>Mehrweg, Geschirr und Besteck</span><span>seit 1985</span></li>
+      <li><span>Restmüll pro Woche</span><span>ca. 60 l</span></li>
+      <li><span>Strom pro Jahr vorher</span><span>36.000 kWh</span></li>
+      <li><span>Strom pro Jahr jetzt</span><span>25.000 kWh</span></li>
+      <li><span>Bier</span><span>regional</span></li>
+      <li><span>Brot</span><span>Bäckerei Bickel</span></li>
+      <li><span>Schmalz</span><span>Metzgerei Kohler</span></li>
+    </ul>
+    <p class="bon__summe"><span>Umweltsiegel</span><span>3 × Gold</span></p>
+    <p class="bon__fuss">Vermeidung geht vor Verwertung.</p>
+  </div>
+</section>
+
+<!-- 6 Anfahrt -->
+<section class="anfahrt" id="anfahrt" aria-labelledby="anf-titel">
+  <div class="anfahrt__text">
+    <p class="kicker">Anfahrt</p>
+    <h2 id="anf-titel" class="gross">Eingang Burgstraße</h2>
+    <address>
+      Der Ritterkeller<br>
+      Über’m Mäuerle 7<br>
+      87435 Kempten (Allgäu)
+    </address>
+    <p>Unten an der Burghalde in der Altstadt. Der Eingang liegt an der Burgstraße, unter dem Schild „Bierkeller seit 1829“.</p>
+    <div class="aushang__knoepfe">
+      <a class="knopf knopf--rot" href="demo.html">Route planen</a>
+      <a class="knopf knopf--hell" href="demo.html">0831 15702</a>
+    </div>
+  </div>
+  <figure class="plakat plakat--foto plakat--farbe anfahrt__bild">
+    <span class="klebeband klebeband--r" aria-hidden="true"></span>
+    <img src="assets/bilder/strasse.webp" width="1200" height="903" loading="lazy" alt="Straßenansicht in der Kemptener Altstadt, hinten rechts das Haus des Ritterkellers mit Treppe, darüber die Burghalde">
+  </figure>
+</section>
+
+</main>
+
+<footer class="fuss">
+  <div class="fuss__oben">
+    <a class="marke" href="#oben" aria-label="Ritterkeller, nach oben">
+      <svg class="marke__bild" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 62V32A42 42 0 0 1 32 2A42 42 0 0 1 58 32V62Z" fill="#e3120b"/><path d="M16 62V36A30 30 0 0 1 32 14A30 30 0 0 1 48 36V62Z" fill="#0e0c0b"/><path d="M25 62V42A18 18 0 0 1 32 27A18 18 0 0 1 39 42V62Z" fill="#e3120b"/></svg>
+      <span class="marke__wort">Ritterkeller</span>
+    </a>
+    <p>Do 20–1 · Fr, Sa 20–3 Uhr · Biergarten bis 24 Uhr</p>
+    <nav aria-label="Rechtliches">
+      <a href="demo.html">Impressum</a>
+      <a href="demo.html">Datenschutz</a>
+      <a href="demo.html">Jugendschutz</a>
+    </nav>
+  </div>
+  <p class="fuss__credits">Fotos: Richard Mayer, Wikimedia Commons, CC BY 3.0 und CC BY-SA 3.0, als Kopie-Druck bearbeitet.</p>
+  <p class="fuss__demo"><a href="demo.html">Entwurf von Cross-Media</a>. Nicht die offizielle Website vom Ritterkeller. Texte, Bilder und Angaben sind teils beispielhaft.</p>
+</footer>
+
+<script src="assets/js/seite.js" defer></script>
+</body>
+</html>

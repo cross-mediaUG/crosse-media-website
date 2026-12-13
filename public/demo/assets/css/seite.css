@@ -1,0 +1,314 @@
+/* Ritterkeller – Demo „Plakatwand“ (Cross-Media, 14.12.2026)
+   Farben vom Betrieb: Rot #F00 und Ochsenblut #5B1010/#400000 aus Styles.css, Schwarz.
+   Schriften lokal (OFL): Big Shoulders Display, Special Elite, IBM Plex Sans, UnifrakturCook (nur Schriftzug). */
+
+@font-face { font-family: "Big Shoulders"; src: url("../fonts/big-shoulders-vf.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Special Elite"; src: url("../fonts/special-elite-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("../fonts/plex-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("../fonts/plex-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Unifraktur"; src: url("../fonts/unifraktur-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --tinte: #0e0c0b;
+  --mauer: #1d1916;
+  --stein: #2b2521;
+  --papier: #ece5d6;
+  --papier-2: #ddd3bf;
+  --rot: #e3120b;
+  --rot-hell: #ff5a4e;
+  --blut: #5b1010;
+  --grau: #b8ae9f;
+  --schrift: "Plex", system-ui, sans-serif;
+  --plakat: "Big Shoulders", "Arial Narrow", sans-serif;
+  --maschine: "Special Elite", "Courier New", monospace;
+  --rand: clamp(1.1rem, 4vw, 3.5rem);
+  --breite: 1240px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font: 400 1.0625rem/1.6 var(--schrift);
+  color: var(--papier);
+  background-color: var(--mauer);
+  /* Bruchsteinmauer als eigene SVG-Zeichnung */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cg fill='%23221d1a' stroke='%23181513' stroke-width='3'%3E%3Cpath d='M2 2h70l4 34H4z'/%3E%3Cpath d='M78 2h86l-3 30H80z'/%3E%3Cpath d='M168 3h70v36h-66z'/%3E%3Cpath d='M3 40h44l3 38H2z'/%3E%3Cpath d='M52 40h72l2 36H55z'/%3E%3Cpath d='M128 36h41l3 42h-45z'/%3E%3Cpath d='M174 43h64v34h-62z'/%3E%3Cpath d='M2 82h88l-2 36H3z'/%3E%3Cpath d='M93 81h60l2 37H92z'/%3E%3Cpath d='M158 82h80v36h-82z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 360px 180px;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--rot-hell); outline-offset: 3px; }
+
+.sprung { position: absolute; left: 1rem; top: -4rem; z-index: 50; background: var(--papier); color: var(--tinte); padding: .7rem 1rem; font-weight: 600; }
+.sprung:focus { top: 1rem; }
+
+/* ---------- Kopf ---------- */
+.kopf {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: .6rem var(--rand);
+  background: rgba(14, 12, 11, .94);
+  border-bottom: 2px solid var(--rot);
+}
+.marke { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; min-height: 44px; }
+.marke__bild { width: 34px; height: 34px; flex: none; }
+.marke__wort { font: 700 1.75rem/1 "Unifraktur", serif; color: var(--rot-hell); letter-spacing: .01em; }
+.kopf__nav { display: flex; gap: .25rem; margin-left: auto; }
+.kopf__nav a {
+  font: 700 1.05rem/1 var(--plakat); text-transform: uppercase; letter-spacing: .06em;
+  text-decoration: none; padding: .9rem .7rem; color: var(--papier);
+  background-image: linear-gradient(var(--rot), var(--rot)); background-size: 0 2px; background-repeat: no-repeat; background-position: .7rem 78%;
+  transition: background-size .2s ease;
+}
+.kopf__nav a:hover { background-size: calc(100% - 1.4rem) 2px; }
+.kopf__ruf { margin-left: .5rem; }
+@media (max-width: 860px) {
+  .kopf__nav { display: none; }
+  .kopf__ruf { margin-left: auto; }
+}
+
+/* ---------- Knöpfe ---------- */
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: .75rem 1.3rem;
+  font: 800 1.15rem/1 var(--plakat); text-transform: uppercase; letter-spacing: .06em;
+  text-decoration: none; border: 2px solid currentColor; border-radius: 0; cursor: pointer;
+  box-shadow: 4px 4px 0 var(--tinte);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.knopf:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--tinte); }
+.knopf:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--tinte); }
+.knopf--rot { background: var(--rot); color: #fff; border-color: var(--rot); }
+.knopf--hell { background: var(--papier); color: var(--tinte); border-color: var(--papier); }
+.knopf[hidden] { display: none; }
+
+/* ---------- Gemeinsame Schrift ---------- */
+.riesig {
+  font: 900 clamp(3rem, 6.8vw, 6.6rem)/.95 var(--plakat);
+  text-transform: uppercase; letter-spacing: -.005em; margin: .35em 0 .3em;
+  text-wrap: balance;
+}
+.gross {
+  font: 900 clamp(2.5rem, 6vw, 5.2rem)/.94 var(--plakat);
+  text-transform: uppercase; margin: .2em 0 .35em; text-wrap: balance;
+}
+.rot { color: var(--rot-hell); }
+.kicker { font: 400 1rem/1.3 var(--maschine); color: var(--rot-hell); margin: 0; letter-spacing: .02em; }
+.kicker--dunkel { color: var(--blut); }
+.lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); max-width: 34em; color: var(--papier); margin: 0 0 1.4rem; }
+
+section { position: relative; }
+main > section { padding: clamp(4rem, 9vw, 7.5rem) var(--rand); }
+main > section > * { max-width: var(--breite); }
+
+/* ---------- Plakat (Papier mit Klebeband) ---------- */
+.plakat { position: relative; margin: 0; background: var(--papier); padding: clamp(.5rem, 1.2vw, .9rem); box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 2px 0 rgba(0,0,0,.3); }
+.plakat img { width: 100%; filter: contrast(1.05); }
+.plakat--farbe img { filter: none; }
+.klebeband { position: absolute; top: -14px; width: 110px; height: 32px; background: rgba(236, 229, 214, .55); backdrop-filter: blur(1px); box-shadow: 0 1px 2px rgba(0,0,0,.25); z-index: 2; }
+.klebeband--l { left: 8%; transform: rotate(-6deg); }
+.klebeband--r { right: 8%; transform: rotate(5deg); }
+
+/* ---------- 1 Aushang ---------- */
+.aushang {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2rem, 5vw, 5rem);
+  align-items: center; max-width: none; padding-top: clamp(2.5rem, 6vw, 5rem) !important;
+  padding-bottom: clamp(6rem, 10vw, 8rem) !important;
+  min-height: calc(100svh - 60px);
+  overflow-x: clip;
+}
+.aushang > * { max-width: none; }
+.stempel {
+  display: inline-block; margin: 0;
+  font: 400 1.05rem/1.2 var(--maschine); color: var(--rot-hell);
+  border: 2px solid currentColor; padding: .45rem .8rem; transform: rotate(-2deg);
+}
+.stempel.ist-offen { color: #7dff9a; }
+.zeiten { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: .2rem 2.2rem; margin: 0 0 1.8rem; }
+.zeiten div { border-top: 2px solid var(--rot); padding-top: .5rem; }
+.zeiten dt { font: 400 .9rem/1.3 var(--maschine); color: var(--grau); }
+.zeiten dd { margin: 0; font: 800 1.6rem/1.1 var(--plakat); text-transform: uppercase; }
+.aushang__knoepfe { display: flex; flex-wrap: wrap; gap: .9rem; }
+.aushang__bild { transform: rotate(2.2deg); }
+.aufkleber {
+  position: absolute; left: -1.6rem; bottom: 2.2rem; z-index: 3;
+  background: var(--rot); color: #fff; padding: .7rem .9rem;
+  font: 900 1.5rem/.95 var(--plakat); text-transform: uppercase; transform: rotate(-8deg);
+  box-shadow: 0 6px 14px rgba(0,0,0,.4);
+}
+.band {
+  position: absolute; left: -2%; right: -2%; bottom: 1.6rem; z-index: 4;
+  background: var(--rot); color: #fff; transform: rotate(-1.4deg);
+  box-shadow: 0 8px 20px rgba(0,0,0,.45);
+}
+.band p { margin: 0; padding: .65rem var(--rand); display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.2rem; font: 800 clamp(1rem, 1.8vw, 1.35rem)/1.15 var(--plakat); text-transform: uppercase; letter-spacing: .05em; }
+@media (max-width: 900px) {
+  .aushang { grid-template-columns: 1fr; min-height: 0; }
+  .aushang__bild { max-width: 560px; transform: rotate(1.5deg); margin: 0 .6rem; }
+  .zeiten { grid-template-columns: repeat(2, auto); }
+}
+@media (max-width: 480px) {
+  .zeiten { grid-template-columns: 1fr 1fr; gap: .2rem 1.2rem; }
+  .zeiten div:last-child { grid-column: 1 / -1; }
+  .aushang__knoepfe .knopf { flex: 1 1 100%; }
+  .aufkleber { left: -.6rem; font-size: 1.2rem; }
+}
+
+/* ---------- 2 Plakatwand ---------- */
+.wand { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; background: linear-gradient(rgba(14,12,11,.55), rgba(14,12,11,.55)); }
+.wand > * { max-width: none; }
+.wand__kopf p:not(.kicker):not(.zaehler) { max-width: 30em; }
+.wand__steuer { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.2rem; margin-top: 1.6rem; }
+.zaehler { margin: 0; font: 400 1rem/1.2 var(--maschine); color: var(--grau); }
+
+.stapel { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; }
+.flyer {
+  position: relative; background: var(--papier); color: var(--tinte);
+  padding: clamp(1.4rem, 3vw, 2.4rem); min-height: 260px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  box-shadow: 0 14px 30px rgba(0,0,0,.5);
+  /* Kopie-Rauschen */
+  background-image: radial-gradient(rgba(0,0,0,.07) 1px, transparent 1.2px);
+  background-size: 5px 5px;
+}
+.flyer::before { /* Klebeband oben */
+  content: ""; position: absolute; top: -12px; left: 50%; width: 96px; height: 28px; margin-left: -48px;
+  background: rgba(236, 229, 214, .6); transform: rotate(-3deg); box-shadow: 0 1px 2px rgba(0,0,0,.25);
+}
+.flyer__datum { font: 400 1.05rem/1.2 var(--maschine); margin: 0 0 auto; padding-right: 7rem; }
+.flyer::after { content: "Live im Ritterkeller"; position: absolute; top: 1.3rem; right: 1.2rem; font: 400 .8rem/1.15 var(--maschine); width: 6.5rem; text-align: center; padding: .35rem .3rem; border: 2px solid currentColor; transform: rotate(6deg); opacity: .85; }
+.flyer__band { font: 900 clamp(3rem, 7vw, 7rem)/.88 var(--plakat); text-transform: uppercase; margin: 1.4rem 0 .4rem; overflow-wrap: anywhere; }
+.flyer__zeile { font: 800 clamp(1.15rem, 2vw, 1.6rem)/1.05 var(--plakat); text-transform: uppercase; margin: 0; }
+.flyer__klein { font-size: .95rem; line-height: 1.45; margin: .9rem 0 0; max-width: 28em; }
+.flyer--b { background-color: var(--rot); color: var(--tinte); }
+.flyer--c { background-color: var(--tinte); color: var(--papier); background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1.2px); }
+.flyer--c .flyer__band { color: var(--rot-hell); }
+.flyer--d .flyer__band { color: var(--blut); border-bottom: 10px solid var(--tinte); padding-bottom: .2em; }
+.flyer--erste { background-color: var(--blut); color: var(--papier); }
+.flyer--erste .flyer__band { font-size: clamp(3rem, 6.4vw, 6rem); }
+
+/* Mit JavaScript: echter Stapel zum Abreißen */
+.js .stapel { display: block; position: relative; height: clamp(420px, 40vw, 500px); }
+.js .flyer { position: absolute; inset: 0; min-height: 0; transition: transform .55s cubic-bezier(.5, 0, .75, 0), opacity .45s ease .1s, clip-path .55s ease; }
+.js .flyer:nth-child(1)  { transform: rotate(-1.6deg); z-index: 10; }
+.js .flyer:nth-child(2)  { transform: rotate(2.2deg) translate(6px, 4px); z-index: 9; }
+.js .flyer:nth-child(3)  { transform: rotate(-3deg) translate(-8px, 6px); z-index: 8; }
+.js .flyer:nth-child(4)  { transform: rotate(1.2deg); z-index: 7; }
+.js .flyer:nth-child(5)  { transform: rotate(-2.4deg) translate(4px, -4px); z-index: 6; }
+.js .flyer:nth-child(6)  { transform: rotate(3deg); z-index: 5; }
+.js .flyer:nth-child(7)  { transform: rotate(-1deg) translate(-6px, 2px); z-index: 4; }
+.js .flyer:nth-child(8)  { transform: rotate(2deg); z-index: 3; }
+.js .flyer:nth-child(9)  { transform: rotate(-2.8deg); z-index: 2; }
+.js .flyer:nth-child(10) { transform: rotate(.8deg); z-index: 1; }
+.js .flyer.ist-weg {
+  transform: translate(28%, 70%) rotate(24deg) !important; opacity: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 86% 70%, 70% 60%, 52% 74%, 34% 63%, 16% 76%, 0 66%);
+  pointer-events: none; visibility: hidden;
+  transition: transform .55s cubic-bezier(.5, 0, .75, 0), opacity .45s ease .1s, clip-path .3s ease, visibility 0s linear .6s;
+}
+.js .flyer:not(.ist-oben) { visibility: visible; }
+.js .flyer:not(.ist-oben) .flyer__klein, .js .flyer:not(.ist-oben) .flyer__zeile { opacity: .9; }
+@media (max-width: 900px) {
+  .wand { grid-template-columns: 1fr; }
+  .js .stapel { height: clamp(380px, 100vw, 480px); margin: 0 .5rem; }
+}
+
+/* ---------- 3 Gewölbe ---------- */
+.gewoelbe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "kopf bild" "mauer bild"; gap: clamp(1.5rem, 4vw, 3.5rem) clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.gewoelbe > * { max-width: none; }
+.gewoelbe__kopf { grid-area: kopf; }
+.mauer { grid-area: mauer; }
+.mauer { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.stein {
+  flex: 1 1 42%; min-width: 0;
+  background: var(--stein); color: var(--papier);
+  padding: 1.1rem 1.2rem 1.2rem;
+  border-radius: 6px 12px 5px 10px / 10px 5px 12px 6px;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.05), inset 0 -4px 0 rgba(0,0,0,.35), 0 3px 0 #0b0908;
+}
+.stein--breit { flex-basis: 100%; }
+.stein--rot { background: var(--blut); }
+.stein__jahr { display: block; font: 900 clamp(2.1rem, 4vw, 3.2rem)/1 var(--plakat); text-transform: uppercase; color: var(--papier); text-shadow: 0 -1px 0 rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.12); }
+.stein__text { display: block; margin-top: .45rem; font-size: 1rem; color: #d9d0c2; }
+.gewoelbe__bild { grid-area: bild; transform: rotate(-1.8deg); align-self: center; }
+@media (max-width: 900px) {
+  .gewoelbe { grid-template-columns: 1fr; grid-template-areas: "kopf" "mauer" "bild"; }
+  .stein { flex-basis: 100%; }
+  .gewoelbe__bild { margin: 0 .6rem; }
+}
+
+/* ---------- 4 Clubabend (helles Plakat) ---------- */
+.club { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; background: var(--papier); color: var(--tinte); }
+.club > * { max-width: none; }
+.club .gross { color: var(--tinte); }
+.club a { color: var(--blut); font-weight: 600; text-underline-offset: 3px; }
+.schritte { counter-reset: s; list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: .9rem; }
+.schritte li { counter-increment: s; position: relative; padding-left: 3.4rem; min-height: 2.6rem; }
+.schritte li::before {
+  content: counter(s); position: absolute; left: 0; top: -.15rem;
+  width: 2.5rem; height: 2.5rem; display: grid; place-items: center;
+  background: var(--rot); color: #fff; font: 900 1.6rem/1 var(--plakat);
+}
+.schritte b { font-weight: 600; }
+.ausweis {
+  justify-self: center; width: min(100%, 420px); aspect-ratio: 1.586;
+  background: var(--blut); color: var(--papier); border-radius: 16px; padding: 1.4rem 1.5rem;
+  display: flex; flex-direction: column; transform: rotate(-4deg);
+  box-shadow: 0 24px 40px rgba(14,12,11,.35), inset 0 0 0 2px rgba(236,229,214,.15);
+  background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 10px, transparent 10px 20px);
+}
+.ausweis__kopf { display: flex; align-items: center; gap: .55rem; }
+.ausweis__kopf svg { width: 30px; height: 30px; }
+.ausweis__kopf span { font: 700 1.6rem/1 "Unifraktur", serif; }
+.ausweis__titel { margin: auto 0 .1rem; font: 900 clamp(2rem, 4.4vw, 2.8rem)/.9 var(--plakat); text-transform: uppercase; }
+.ausweis__motto { margin: 0 0 .9rem; font: 400 .85rem/1.3 var(--maschine); color: #f0d9cf; }
+.ausweis__felder { display: grid; grid-template-columns: auto 1fr; gap: .35rem .7rem; align-items: end; font: 400 .8rem/1 var(--maschine); }
+.ausweis__felder .linie { border-bottom: 1px solid rgba(236,229,214,.6); height: 1rem; }
+@media (max-width: 900px) { .club { grid-template-columns: 1fr; } .ausweis { transform: rotate(-2.5deg); } }
+
+/* ---------- 5 Kassenbon ---------- */
+.bon-abschnitt { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.bon-abschnitt > * { max-width: none; }
+.bon-abschnitt__text p:not(.kicker) { max-width: 32em; }
+.bon {
+  justify-self: center; width: min(100%, 380px); background: #f7f3ea; color: var(--tinte);
+  padding: 1.6rem 1.5rem 2.2rem; font: 400 .95rem/1.45 var(--maschine); transform: rotate(1.6deg);
+  box-shadow: 0 20px 36px rgba(0,0,0,.5);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 12px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 12px repeat-x;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - 12px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 12px repeat-x;
+}
+.bon__kopf { text-align: center; margin: 0 0 1rem; padding-bottom: .9rem; border-bottom: 2px dashed rgba(14,12,11,.4); text-transform: uppercase; }
+.bon__posten { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.bon__posten li, .bon__summe { display: flex; justify-content: space-between; gap: 1rem; }
+.bon__posten li span:last-child { text-align: right; white-space: nowrap; }
+.bon__summe { margin: 1rem 0 0; padding-top: .8rem; border-top: 2px dashed rgba(14,12,11,.4); font-size: 1.15rem; color: var(--blut); }
+.bon__fuss { text-align: center; margin: 1.1rem 0 0; }
+@media (max-width: 900px) { .bon-abschnitt { grid-template-columns: 1fr; } }
+
+/* ---------- 6 Anfahrt ---------- */
+.anfahrt { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.anfahrt > * { max-width: none; }
+address { font: 800 clamp(1.5rem, 2.6vw, 2.1rem)/1.1 var(--plakat); font-style: normal; text-transform: uppercase; margin: 0 0 1rem; }
+.anfahrt__text p { max-width: 30em; margin: 0 0 1.5rem; }
+.anfahrt__bild { transform: rotate(1.4deg); }
+@media (max-width: 900px) { .anfahrt { grid-template-columns: 1fr; } .anfahrt__bild { margin: 0 .6rem; } }
+
+/* ---------- Fuß ---------- */
+.fuss { background: var(--tinte); border-top: 6px solid var(--rot); padding: 2.6rem var(--rand) 2rem; font-size: .95rem; color: var(--grau); }
+.fuss__oben { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.2rem; margin-bottom: 1.6rem; }
+.fuss__oben p { margin: 0; color: var(--papier); }
+.fuss nav { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin-left: auto; }
+.fuss nav a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
+.fuss__credits, .fuss__demo { margin: .4rem 0 0; font-size: .85rem; }
+.fuss__demo a { color: var(--papier); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Nachschliff Runde 2 */
+html:not(.js) .wand__steuer { display: none; }
+.flyer--c { box-shadow: inset 0 0 0 6px var(--rot), 0 14px 30px rgba(0,0,0,.5); }
