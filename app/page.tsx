@@ -1,6 +1,8 @@
+import Link from "next/link"
+
 export default function Page() {
   return (
-    <main className="min-h-screen flex items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900 relative overflow-hidden">
+    <main className="min-h-screen flex flex-col items-center justify-between bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900 relative overflow-hidden p-6">
       {/* Futuristic grid background */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:50px_50px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,black,transparent)]" />
 
@@ -11,7 +13,10 @@ export default function Page() {
         style={{ animationDelay: "1s" }}
       />
 
-      <div className="relative z-10 text-center px-6 max-w-4xl">
+      {/* Spacer für vertikale Zentrierung (Footer unten) */}
+      <div />
+
+      <div className="relative z-10 text-center px-6 max-w-4xl my-auto">
         {/* Logo/Brand */}
         <div className="mb-12 inline-block">
           <div className="relative">
@@ -57,6 +62,19 @@ export default function Page() {
           />
         </div>
       </div>
+
+      {/* Rechtlicher Footer: Impressum & Datenschutz von jeder Seite erreichbar */}
+      <footer className="relative z-10 w-full text-center text-xs text-zinc-500 py-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6">
+        <span>© {new Date().getFullYear()} Cross-Media UG (haftungsbeschränkt)</span>
+        <div className="flex gap-4">
+          <Link
+            href="/impressum"
+            className="text-zinc-400 hover:text-cyan-400 transition-colors underline underline-offset-4"
+          >
+            Impressum &amp; Datenschutz
+          </Link>
+        </div>
+      </footer>
     </main>
   )
 }
