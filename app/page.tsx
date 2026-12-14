@@ -4,7 +4,8 @@ import "./kreuzung.css"
 
 // Startseite „Kreuzung“ (Skill website-design, Modus Echt, 14.12.2026).
 // Grundriss: das X aus Cross-Media. Im Kreuzungspunkt steht ein Satz, die vier Arme sind die Medien.
-// Nur belegte Angaben. Was noch eine Freigabe braucht, trägt sichtbar [?] (Klasse .offen).
+// Nur belegte Angaben. Keine Kundenprojekte (keine Zustimmung), keine Klarnamen, keine Telefonnummer bis es eine
+// Geschäftsnummer gibt (Thore, 14.12.2026).
 
 const MARKE = (
   <svg className="marke__x" viewBox="0 0 64 64" aria-hidden="true">
@@ -13,14 +14,6 @@ const MARKE = (
     <line x1="15" y1="15" x2="49" y2="49" stroke="#22d3ee" strokeWidth="12" strokeLinecap="round" />
   </svg>
 )
-
-function Offen({ grund }: { grund: string }) {
-  return (
-    <span className="offen" title={grund}>
-      [?]
-    </span>
-  )
-}
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
 const BILD_VIDEO = `${BASE}/bilder/fellheim-video.webp`
@@ -40,7 +33,6 @@ export default function Page() {
           </a>
           <nav className="kopf__nav" aria-label="Hauptmenü">
             <a href="#medien">Leistungen</a>
-            <a href="#arbeiten">Arbeiten</a>
             <a href="#wir">Wir</a>
             <a className="kopf__anfrage" href="#anfrage">Anfrage</a>
           </nav>
@@ -97,48 +89,18 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="arbeiten" id="arbeiten" aria-labelledby="arbeiten-titel">
-          <div className="wrap arbeiten__raster">
-            <div>
-              <h2 id="arbeiten-titel">Woran wir zuletzt gearbeitet haben</h2>
-              <p className="arbeiten__hinweis">Kunden nennen wir mit Namen, sobald sie zugestimmt haben.</p>
-            </div>
-            <ul className="liste">
-              <li>
-                <span className="liste__jahr">2026</span>
-                <span className="liste__was">
-                  Kampagnenvideo „Made in Germany“ für einen Wirtschaftsverband <Offen grund="Freigabe des Kunden fehlt" />
-                </span>
-                <span className="liste__medium">Video</span>
-              </li>
-              <li>
-                <span className="liste__jahr">2026</span>
-                <span className="liste__was">cross-media.tech, die Seite, die ihr gerade lest</span>
-                <span className="liste__medium">Website</span>
-              </li>
-              <li>
-                <span className="liste__jahr">2025</span>
-                <span className="liste__was">
-                  Interviewreihe für eine Initiative aus der Wirtschaft <Offen grund="Freigabe des Kunden fehlt" />
-                </span>
-                <span className="liste__medium">Schnitt</span>
-              </li>
-            </ul>
-          </div>
-        </section>
-
         <section className="wir" id="wir" aria-labelledby="wir-titel">
           <div className="wrap wir__raster">
             <figure className="wir__bild">
               <img src={`${BASE}/bilder/schloss-fellheim.webp`} alt="Schloss Fellheim" width={1080} height={810} loading="lazy" />
             </figure>
             <div className="wir__text">
-              <h2 id="wir-titel">Thore und Bjarne Zimmer, Schloßblick 14</h2>
+              <h2 id="wir-titel">Ein kleines Team in Fellheim</h2>
               <p>
-                Cross-Media sind Thore Zimmer (Geschäftsführung) und Bjarne Zimmer. Ihr sprecht direkt mit denen, die
-                schneiden, gestalten und programmieren, ohne Umweg über eine Projektleitung.
+                Wir sitzen mit einem kleinen Team in Fellheim im Illertal, Landkreis Unterallgäu, nördlich von
+                Memmingen. Ihr sprecht direkt mit denen, die schneiden, gestalten und programmieren, ohne Umweg über
+                eine Projektleitung.
               </p>
-              <p>Unser Sitz ist Fellheim im Illertal, Landkreis Unterallgäu, nördlich von Memmingen.</p>
               <dl className="fakten">
                 <div>
                   <dt>Firma</dt>
@@ -146,7 +108,7 @@ export default function Page() {
                 </div>
                 <div>
                   <dt>Sitz</dt>
-                  <dd>Schloßblick 14, 87748 Fellheim</dd>
+                  <dd>Fellheim, Landkreis Unterallgäu</dd>
                 </div>
                 <div>
                   <dt>Diese Website</dt>
@@ -162,15 +124,11 @@ export default function Page() {
         <div className="wrap">
           <h2 className="schluss__titel">Ein Satz reicht für den Anfang</h2>
           <p className="schluss__text">
-            Schreibt uns, was ihr vorhabt, oder ruft an. Wir melden uns mit einem Vorschlag, welches Medium was
-            übernimmt.
+            Schreibt uns, was ihr vorhabt. Wir melden uns mit einem Vorschlag, welches Medium was übernimmt.
           </p>
           <div className="schluss__knoepfe">
             <a className="knopf" href="mailto:crossmediaug@cross-media.tech?subject=Anfrage%20%C3%BCber%20cross-media.tech">
               Mail an crossmediaug@cross-media.tech
-            </a>
-            <a className="knopf knopf--leise" href="tel:+4915122797305">
-              Anrufen: +49 1512 2797305
             </a>
           </div>
           <div className="fuss">
