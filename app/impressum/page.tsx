@@ -117,7 +117,9 @@ export default function CrossMediaImpressumPage() {
                             <strong className="text-white">2. Hosting und Server-Logfiles:</strong> Beim Aufruf dieser
                             Website verarbeitet der Webserver technisch notwendige Zugriffsdaten (z. B. IP-Adresse,
                             Datum und Uhrzeit, aufgerufene Seite, Browsertyp) in Server-Logfiles. Das ist nötig, um die
-                            Website sicher und stabil auszuliefern (Art. 6 Abs. 1 lit. f DSGVO).
+                            Website sicher und stabil auszuliefern (Art. 6 Abs. 1 lit. f DSGVO). Die Website liegt auf
+                            einem Server, den Cyberocket für uns betreibt. Der Server steht in einem Rechenzentrum der
+                            STRATO GmbH (Berlin).
                         </p>
                         <p>
                             <strong className="text-white">3. Keine Cookies, kein Tracking:</strong> Diese Website setzt
