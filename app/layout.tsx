@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     google: "RO4tYi_CHxvnbb0Bc0b6w_1t0GjGYybOC5VaYF0S0sY",
   },
   icons: {
-    icon: [{ url: "/favicon-cm.svg", type: "image/svg+xml" }],
+    icon: [{ url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/favicon-cm.svg`, type: "image/svg+xml" }],
   },
 }
 

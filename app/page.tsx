@@ -22,7 +22,8 @@ function Offen({ grund }: { grund: string }) {
   )
 }
 
-const BILD_VIDEO = "/bilder/fellheim-video.webp"
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
+const BILD_VIDEO = `${BASE}/bilder/fellheim-video.webp`
 
 export default function Page() {
   return (
@@ -129,7 +130,7 @@ export default function Page() {
         <section className="wir" id="wir" aria-labelledby="wir-titel">
           <div className="wrap wir__raster">
             <figure className="wir__bild">
-              <img src="/bilder/schloss-fellheim.webp" alt="Schloss Fellheim" width={1080} height={810} loading="lazy" />
+              <img src={`${BASE}/bilder/schloss-fellheim.webp`} alt="Schloss Fellheim" width={1080} height={810} loading="lazy" />
             </figure>
             <div className="wir__text">
               <h2 id="wir-titel">Thore und Bjarne Zimmer, Schloßblick 14</h2>
