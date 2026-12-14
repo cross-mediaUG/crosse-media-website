@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /dreimann/
 Disallow: /vorschau/
+Sitemap: https://www.cross-media.tech/sitemap.xml

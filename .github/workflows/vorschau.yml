@@ -40,6 +40,9 @@ jobs:
           rm -rf out/dreimann
           printf '\n<IfModule mod_headers.c>\n  Header always set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n' >> out/.htaccess
 
+      - name: Prüfung vor dem Deploy (blockiert bei Schlüsseln, verbotenen Dateien, Syntaxfehlern)
+        run: bash scripts/vor-deploy.sh out
+
       - name: Upload per SFTP
         uses: wlixcc/SFTP-Deploy-Action@da88a4dbe95286266bbac3c0b2b8284048d20c8f # v1.2.4
         with:
@@ -64,3 +67,6 @@ jobs:
 
       - name: Link
         run: echo "Vorschau https://www.cross-media.tech/vorschau/${{ steps.name.outputs.n }}/" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Prüfung nach dem Deploy (Vorschau erreichbar, geschützte Dateien, Header)
+        run: bash scripts/nach-deploy.sh https://www.cross-media.tech /vorschau/${{ steps.name.outputs.n }}

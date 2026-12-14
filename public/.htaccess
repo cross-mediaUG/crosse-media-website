@@ -1,6 +1,8 @@
 # Sicherheits-Header für die statische Website (Apache auf dem Webserver).
 # Wird von der GitHub Action mit hochgeladen (eigener Schritt, weil Dateien mit Punkt sonst fehlen).
 Options -Indexes
+# Eigene Fehlerseite statt der Apache-Standardseite (Prüfung 14.12.2026)
+ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000"

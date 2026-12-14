@@ -29,6 +29,9 @@ jobs:
           npm run build
         # 'output: export' in next.config.mjs erzeugt den Ordner out/
 
+      - name: Prüfung vor dem Deploy (blockiert bei Schlüsseln, verbotenen Dateien, Syntaxfehlern)
+        run: bash scripts/vor-deploy.sh out
+
       - name: Upload per SFTP
         uses: wlixcc/SFTP-Deploy-Action@da88a4dbe95286266bbac3c0b2b8284048d20c8f # v1.2.4
         with:
@@ -50,3 +53,6 @@ jobs:
           local_path: './out/.htaccess'
           remote_path: '/home/users/crossmedia/www/cross-media.tech/'
           delete_remote_files: false
+
+      - name: Prüfung nach dem Deploy (Startseite, geschützte Dateien, Header)
+        run: bash scripts/nach-deploy.sh https://www.cross-media.tech

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
     title: "Impressum & Datenschutz – Cross-Media UG",
     description: "Impressum, rechtliche Angaben und Datenschutzhinweise der Cross-Media UG (haftungsbeschränkt)",
+    alternates: { canonical: "/impressum/" },
 };
 
 // ============================================================================
@@ -35,7 +36,7 @@ export default function CrossMediaImpressumPage() {
             <div className="relative z-10 w-full max-w-3xl bg-zinc-900/80 border border-zinc-700/50 backdrop-blur-md rounded-2xl p-6 sm:p-10 shadow-2xl my-auto">
                 <Link
                     href="/"
-                    className="inline-flex items-center gap-2 text-xs uppercase tracking-wider text-cyan-400 hover:text-cyan-300 hover:underline mb-8"
+                    className="inline-flex items-center gap-2 py-2 text-xs uppercase tracking-wider text-cyan-400 hover:text-cyan-300 hover:underline mb-6"
                 >
                     ← Zurück zur Startseite
                 </Link>
