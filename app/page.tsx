@@ -55,7 +55,10 @@ export default function Page() {
 
         <section className="medien" id="medien" aria-labelledby="medien-titel">
           <div className="wrap">
-            <h2 id="medien-titel">Vier Arme, ein Projekt</h2>
+            <h2 id="medien-titel">
+              Einmal erzählt,
+              <br /> überall zu sehen
+            </h2>
             <div className="medien__raster">
               <article className="arm arm--video">
                 <h3>Video</h3>
@@ -81,8 +84,8 @@ export default function Page() {
               <article className="arm arm--konzept">
                 <h3>Medienkonzepte</h3>
                 <p>
-                  Wir planen, welcher Inhalt in welchen Kanal gehört, und setzen es selbst um. Ihr erklärt es einmal,
-                  wir machen daraus Video, Website, App und Beitrag.
+                  Wir planen, welcher Inhalt in welchen Kanal gehört, und setzen es selbst um: Video, Website, App
+                  und Beitrag aus einem einzigen Gespräch.
                 </p>
               </article>
             </div>
