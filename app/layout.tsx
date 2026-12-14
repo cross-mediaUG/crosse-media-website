@@ -1,35 +1,31 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import localFont from "next/font/local"
 import "./globals.css"
 
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
+// Schriften liegen lokal (Fontsource, OFL). Kein Abruf bei Google oder anderen Dritten.
+const unbounded = localFont({
+  src: "./fonts/unbounded-vf.woff2",
+  variable: "--f-anzeige",
+  weight: "200 900",
+  display: "swap",
+})
+const manrope = localFont({
+  src: "./fonts/manrope-vf.woff2",
+  variable: "--f-text",
+  weight: "200 800",
+  display: "swap",
+})
 
 export const metadata: Metadata = {
-  title: "Cross Media",
-  description: "Cross Media - Work in Progress",
-
+  title: "Cross-Media · Video, Websites und Apps aus Fellheim",
+  description:
+    "Cross-Media aus Fellheim im Unterallgäu: Kampagnenvideos, Websites, Apps und Medienkonzepte. Eine Botschaft, jedes Medium, ein Ansprechpartner.",
   verification: {
     google: "RO4tYi_CHxvnbb0Bc0b6w_1t0GjGYybOC5VaYF0S0sY",
   },
-
   icons: {
-    icon: [
-      {
-        url: "/icon-light-32x32.png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/icon-dark-32x32.png",
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: "/icon.svg",
-        type: "image/svg+xml",
-      },
-    ],
-    apple: "/apple-icon.png",
+    icon: [{ url: "/favicon-cm.svg", type: "image/svg+xml" }],
   },
 }
 
@@ -39,10 +35,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="de">
-      <body className={`font-sans antialiased`}>
-        {children}
-      </body>
+    <html lang="de" className={`${unbounded.variable} ${manrope.variable}`}>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   )
 }
