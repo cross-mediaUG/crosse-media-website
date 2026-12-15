@@ -1,6 +1,8 @@
 "use client"
 
 // Vorher und jetzt: unsere eigene Startseite im Vergleich (Idee von Bjarne, Vorschlag „bewegung“, 15.12.2026).
+// Vorher ist der erste Entwurf vom 13.12.2026 (Branch neuer-auftritt, vor den Website-Skills, nie live), nur der
+// erste Bildschirm, ohne Namen. Jetzt ist die Startseite vom 14.12.2026.
 // Die alte Seite liegt über der neuen und wird an einer Linie abgeschnitten. Die Linie wandert in einer Schleife hin
 // und her, solange der Vergleich zu sehen ist. Ziehen (Maus, Finger) oder Pfeiltasten übernehmen, der Knopf hält die
 // Schleife an (Bewegung über 5 Sekunden braucht eine Pause, WCAG 2.2.2). Bei „weniger Bewegung“ startet sie nicht.
@@ -147,7 +149,7 @@ export default function VorherJetzt() {
                 height={900}
                 loading="lazy"
                 draggable={false}
-                alt="cross-media.tech vorher: eine Baustellenseite mit dem Schriftzug Cross Media und „Work in progress“"
+                alt="Erster Entwurf für cross-media.tech: großer Schriftzug Cross Media in der Mitte, darunter zwei Knöpfe vor leuchtendem Hintergrund"
               />
             </picture>
             <span className="vj__marke vj__marke--vorher" aria-hidden="true">Vorher</span>

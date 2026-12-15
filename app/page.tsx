@@ -103,8 +103,9 @@ export default function Page() {
             <div className="vorher__kopf">
               <h2 id="vorher-titel">Unsere eigene Seite, vorher und jetzt</h2>
               <p>
-                Bis Mitte Dezember 2026 stand unter cross-media.tech nur eine Baustellenseite. Jetzt sagt die Seite in
-                einem Satz, was wir machen, und ihr könnt es gleich ausprobieren. Zieht die Linie und vergleicht selbst.
+                Unser erster Entwurf für diese Seite sah aus wie viele andere: großes Logo in der Mitte, zwei Knöpfe,
+                Leuchten im Hintergrund. Heute sagt die Seite in einem Satz, was wir machen, und ihr könnt es gleich
+                ausprobieren. Zieht die Linie und vergleicht selbst.
               </p>
             </div>
             <VorherJetzt />
