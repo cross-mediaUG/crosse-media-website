@@ -1,11 +1,16 @@
 import Link from "next/link"
 import Kreuzung from "@/components/Kreuzung"
+import VorherJetzt from "@/components/VorherJetzt"
+import SchlussAnfrage from "@/components/SchlussAnfrage"
+import Bewegung from "@/components/Bewegung"
 import "./kreuzung.css"
+import "./bewegung.css"
 
 // Startseite „Kreuzung“ (Skill website-design, Modus Echt, 14.12.2026).
 // Grundriss: das X aus Cross-Media. Im Kreuzungspunkt steht ein Satz, die vier Arme sind die Medien.
 // Nur belegte Angaben. Keine Kundenprojekte (keine Zustimmung), keine Klarnamen, keine Telefonnummer bis es eine
 // Geschäftsnummer gibt (Thore, 14.12.2026).
+// Vorschlag „bewegung“ (15.12.2026): mehr Bewegung und Interaktion (Bjarne), Vorher/Jetzt-Vergleich der eigenen Seite.
 
 const MARKE = (
   <svg className="marke__x" viewBox="0 0 64 64" aria-hidden="true">
@@ -21,6 +26,7 @@ const BILD_VIDEO = `${BASE}/bilder/fellheim-video.webp`
 export default function Page() {
   return (
     <div className="cm">
+      <Bewegung />
       <a className="skip" href="#inhalt">
         Zum Inhalt springen
       </a>
@@ -60,28 +66,28 @@ export default function Page() {
               <br /> überall zu sehen
             </h2>
             <div className="medien__raster">
-              <article className="arm arm--video">
+              <article className="arm arm--video" data-auftritt="">
                 <h3>Video</h3>
                 <p>
                   Wir schneiden Kampagnenvideos und Interviewreihen und liefern jede Fassung, die ihr braucht: quer
                   für die Leinwand, hochkant für Reels, kurz für die Website.
                 </p>
               </article>
-              <article className="arm arm--web">
+              <article className="arm arm--web" data-auftritt="">
                 <h3>Websites</h3>
                 <p>
                   Schnelle Seiten ohne Baukasten-Ballast. Diese hier zum Beispiel: statisch ausgeliefert, ohne
                   Cookies, ohne Tracking, Schriften vom eigenen Server.
                 </p>
               </article>
-              <article className="arm arm--app">
+              <article className="arm arm--app" data-auftritt="">
                 <h3>Apps</h3>
                 <p>
                   Apps für iPhone und Android, vom ersten Entwurf bis zur Veröffentlichung im App Store und bei
                   Google Play.
                 </p>
               </article>
-              <article className="arm arm--konzept">
+              <article className="arm arm--konzept" data-auftritt="">
                 <h3>Medienkonzepte</h3>
                 <p>
                   Wir planen, welcher Inhalt in welchen Kanal gehört, und setzen es selbst um: Video, Website, App
@@ -92,9 +98,22 @@ export default function Page() {
           </div>
         </section>
 
+        <section className="vorher" id="vorher" aria-labelledby="vorher-titel">
+          <div className="wrap vorher__raster">
+            <div className="vorher__kopf">
+              <h2 id="vorher-titel">Unsere eigene Seite, vorher und jetzt</h2>
+              <p>
+                Bis Mitte Dezember 2026 stand unter cross-media.tech nur eine Baustellenseite. Jetzt sagt die Seite in
+                einem Satz, was wir machen, und ihr könnt es gleich ausprobieren. Zieht die Linie und vergleicht selbst.
+              </p>
+            </div>
+            <VorherJetzt />
+          </div>
+        </section>
+
         <section className="wir" id="wir" aria-labelledby="wir-titel">
           <div className="wrap wir__raster">
-            <figure className="wir__bild">
+            <figure className="wir__bild" data-auftritt="">
               <img src={`${BASE}/bilder/schloss-fellheim.webp`} alt="Schloss Fellheim" width={1080} height={810} loading="lazy" />
             </figure>
             <div className="wir__text">
@@ -129,11 +148,7 @@ export default function Page() {
           <p className="schluss__text">
             Schreibt uns, was ihr vorhabt. Wir melden uns mit einem Vorschlag, welches Medium was übernimmt.
           </p>
-          <div className="schluss__knoepfe">
-            <a className="knopf" href="mailto:crossmediaug@cross-media.tech?subject=Anfrage%20%C3%BCber%20cross-media.tech">
-              Mail an crossmediaug@cross-media.tech
-            </a>
-          </div>
+          <SchlussAnfrage />
           <div className="fuss">
             <p>© {new Date().getFullYear()} Cross-Media UG (haftungsbeschränkt)</p>
             <p className="fuss__bilder">

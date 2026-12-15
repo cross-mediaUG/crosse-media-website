@@ -1,0 +1,431 @@
+/* Vorschlag „bewegung“ (15.12.2026): mehr Bewegung und Interaktion auf der Startseite.
+   Alles hier ist Zugabe zu kreuzung.css. Ohne diese Datei sieht die Seite aus wie vorher.
+   Regeln: nur transform, opacity und clip-path; bei „weniger Bewegung“ bleibt alles ruhig; ohne JavaScript bleibt alles sichtbar. */
+
+/* 1. Auftritt beim Laden: Überschrift, Text, dann die vier Medien nacheinander (nur CSS) */
+@media (prefers-reduced-motion: no-preference) {
+  .held h1,
+  .held__unter {
+    animation: cm-auftauchen 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .held__unter {
+    animation-delay: 120ms;
+  }
+  .kreuz__mitte {
+    animation: cm-mitte 600ms 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .medium {
+    animation: cm-auftauchen 620ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .medium--video {
+    animation-delay: 480ms;
+  }
+  .medium--post {
+    animation-delay: 560ms;
+  }
+  .medium--web {
+    animation-delay: 640ms;
+  }
+  .medium--app {
+    animation-delay: 720ms;
+  }
+}
+@keyframes cm-auftauchen {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+@keyframes cm-mitte {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+/* 2. Lichtpuls über die Arme des X, wenn ein Satz „gesendet“ wird (gesteuert in Kreuzung.tsx) */
+.puls {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.puls__linie {
+  stroke: #ecfeff;
+  stroke-width: 14px;
+  stroke-linecap: round;
+  opacity: 0;
+  filter: drop-shadow(0 0 10px rgba(103, 232, 249, 0.95));
+}
+@media (max-width: 1180px) {
+  .puls {
+    opacity: 0.6;
+  }
+}
+
+/* 3. Der Beitrag lässt sich liken */
+.post__fuss {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.post__herz {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  padding: 4px 6px 4px 0;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.8cqi;
+  cursor: pointer;
+}
+.post__herz svg {
+  width: max(14px, 6.4cqi);
+  height: max(14px, 6.4cqi);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.post__herz[aria-pressed="true"] svg {
+  fill: #fff;
+}
+.cm .post :focus-visible {
+  outline-color: #fff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .post__herz[aria-pressed="true"] svg {
+    animation: cm-herz 440ms cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  }
+}
+@keyframes cm-herz {
+  40% {
+    scale: 1.4;
+  }
+}
+
+/* 4. Vorher und jetzt (VorherJetzt.tsx) */
+.vorher {
+  padding: 104px 0;
+  border-top: 1px solid var(--linie);
+}
+.vorher__raster {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: 32px 56px;
+  align-items: start;
+}
+.vorher__kopf {
+  display: grid;
+  gap: 20px;
+  padding-top: 8px;
+}
+.vorher h2 {
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  max-width: 14ch;
+}
+.vorher__kopf p {
+  color: var(--grau);
+  max-width: 46ch;
+}
+.vj {
+  --vorher: 50%;
+}
+.vj__fenster {
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--grund-2);
+  box-shadow: 0 40px 90px -50px rgba(0, 0, 0, 0.9);
+}
+.vj__leiste {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #1d2129;
+  border-bottom: 1px solid var(--linie);
+}
+.vj__leiste i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3a4150;
+}
+.vj__leiste span {
+  margin-left: 12px;
+  font-size: 13px;
+  color: var(--grau);
+  background: #0f1115;
+  border-radius: 999px;
+  padding: 3px 14px;
+}
+.vj__bild {
+  position: relative;
+  aspect-ratio: 1440 / 900;
+  overflow: hidden;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.vj__ebene {
+  position: absolute;
+  inset: 0;
+}
+.vj__ebene img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  pointer-events: none;
+}
+.vj__ebene--vorher {
+  clip-path: inset(0 calc(100% - var(--vorher)) 0 0);
+}
+.vj__linie {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--vorher);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--cyan);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.75);
+  pointer-events: none;
+}
+.vj__griff {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cyan);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+.vj__griff svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #06161b;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vj__marke {
+  position: absolute;
+  top: 16px;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: rgba(13, 15, 19, 0.85);
+  color: #fff;
+}
+.vj__marke--vorher {
+  left: 16px;
+}
+.vj__marke--jetzt {
+  right: 16px;
+  background: var(--cyan);
+  color: #06161b;
+}
+/* Der Regler ist für Tastatur und Vorlesehilfe da. Er liegt unsichtbar über dem Bild, Maus und Finger greifen
+   aber das Bild selbst (VorherJetzt.tsx), damit Ziehen auf jedem Gerät gleich funktioniert. */
+.vj__regler {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.vj:has(.vj__regler:focus-visible) .vj__griff {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.vj__leiste-unten {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 16px;
+}
+.vj__pause {
+  font: inherit;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--linie);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+.vj__pause:hover {
+  border-color: var(--grau);
+}
+.vj__pause svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.vj__tipp {
+  color: var(--grau);
+  font-size: 15px;
+}
+@media (max-width: 980px) {
+  .vorher__raster {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 699px) {
+  .vorher {
+    padding: 80px 0;
+  }
+  .vj__fenster {
+    max-width: 300px;
+    margin-inline: auto;
+    border: 6px solid #2b303b;
+    border-radius: 30px;
+  }
+  .vj__leiste {
+    display: none;
+  }
+  .vj__bild {
+    aspect-ratio: 780 / 1688;
+  }
+  .vj__marke {
+    top: 12px;
+    font-size: 12px;
+  }
+  .vj__marke--vorher {
+    left: 12px;
+  }
+  .vj__marke--jetzt {
+    right: 12px;
+  }
+  .vj__leiste-unten {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* 5. Leistungen: die farbige Linie jedes Arms zeichnet sich, wenn er ins Bild kommt */
+.cm .arm {
+  position: relative;
+  border-top: 0;
+  padding-top: 24px;
+}
+.cm .arm::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--cyan);
+  transform-origin: left;
+  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.cm .arm--web::before,
+.cm .arm--app::before {
+  background: var(--blau);
+}
+.cm .arm--web::before,
+.cm .arm--konzept::before {
+  transition-delay: 160ms;
+}
+.bewegt .arm[data-auftritt=""]::before {
+  transform: scaleX(0);
+}
+
+/* 6. Wir: die abgeschnittene Bildecke schneidet sich beim Hereinkommen */
+.wir__bild img {
+  transition: clip-path 1100ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.bewegt .wir__bild[data-auftritt=""] img {
+  clip-path: polygon(0 0, 100% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* 7. Kleinigkeiten: Knöpfe heben sich und drücken sich ein, Menüpunkte bekommen einen Strich */
+.cm .knopf {
+  transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+.cm .knopf:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -10px rgba(34, 211, 238, 0.9);
+}
+.cm .knopf:active,
+.cm .beispiel:active,
+.cm .vj__pause:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+.cm .kopf__nav a:not(.kopf__anfrage) {
+  background: linear-gradient(var(--cyan), var(--cyan)) no-repeat 12px calc(100% - 6px) / 0 2px;
+  transition: background-size 220ms ease, color 150ms ease;
+}
+.cm .kopf__nav a:not(.kopf__anfrage):hover {
+  background-size: calc(100% - 24px) 2px;
+}
+.cm .kopf__nav .kopf__anfrage {
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.cm .kopf__nav .kopf__anfrage:hover {
+  background: var(--cyan);
+  color: #06161b;
+}
+
+/* 8. Schluss: der Satz von oben kommt wieder (SchlussAnfrage.tsx) */
+.schluss__satz {
+  margin: 28px 0 0;
+  padding-left: 18px;
+  border-left: 4px solid var(--cyan);
+  max-width: 640px;
+}
+.schluss__satz blockquote {
+  margin: 0;
+  font-family: var(--f-anzeige), var(--f-text), sans-serif;
+  font-weight: 650;
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  line-height: 1.2;
+}
+.schluss__satz figcaption {
+  margin-top: 8px;
+  color: var(--grau);
+  font-size: 15px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .schluss__satz blockquote {
+    animation: cm-auftauchen 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm .knopf,
+  .cm .arm::before,
+  .wir__bild img,
+  .cm .kopf__nav a {
+    transition: none;
+  }
+  .cm .knopf:hover {
+    transform: none;
+  }
+}
